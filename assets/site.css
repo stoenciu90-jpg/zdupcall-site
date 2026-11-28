@@ -1,0 +1,11 @@
+/* elemente comune pentru paginile generate */
+.crumbs{font-size:.9rem;color:#40584b;margin-bottom:.5rem}.crumbs a{color:#40584b}
+.note{font-size:.92rem;color:#40584b}
+.contact{display:grid;grid-template-columns:max-content 1fr;gap:.35rem 1rem;margin:0}.contact dt{font-weight:800;color:#0b3d26}.contact dd{margin:0}
+@media(max-width:560px){.contact{grid-template-columns:1fr}.contact dd{margin-bottom:.4rem}}
+.button.ghost{background:#fff;color:#0f6b3e;border:2px solid #0f6b3e;margin-left:.5rem}
+.cta{background:#0b3d26;color:#f4efe2;border:0}.cta h2{color:#f2b544}.cta a.button{background:#f2b544;color:#2a1a02}.cta a.button.ghost{background:transparent;color:#f4efe2;border-color:#f4efe2}
+.unit-list.small a{font-weight:700}.unit-list span{display:block;font-weight:500;font-size:.9rem;color:#40584b}
+.legal h2{font-size:1.35rem;margin-top:1.5rem}.retragere{display:grid;gap:.4rem;max-width:30rem;margin:1rem 0}.retragere input{padding:.6rem;border:1px solid #c9c9bd;border-radius:.6rem;font:inherit}
+.anpc{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}.anpc img{width:201px;height:50px}
+table{display:block;overflow-x:auto}td,thead th{white-space:nowrap}

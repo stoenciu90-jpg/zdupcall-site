@@ -489,7 +489,7 @@ def vs_page():
         ('Mai multe apeluri deodată', 'Apel în așteptare și conferință, în versiunea aplicației din 30 noiembrie 2026', '2 canale de intrare pe număr, potrivit Zadarma'),
         ('Suport', 'Om real, pe WhatsApp, care cunoaște regulile apelurilor din penitenciar', 'Suportul general al Zadarma, pentru clienți business'),
     ]
-    tbl = ''.join(f'<tr><th scope="row">{e(a)}</th><td>{e(b)}</td><td>{e(c)}</td></tr>' for a, b, c in rows)
+    tbl = ''.join(f'<tr><th scope="row">{e(a)}</th><td class="zd" data-label="ZdupCall">{e(b)}</td><td data-label="Zadarma">{e(c)}</td></tr>' for a, b, c in rows)
     faq_html, faq_s = faq_block([
         ('Pot folosi Zadarma pentru apelurile din penitenciar?', 'Tehnic, da: orice număr fix românesc poate primi apeluri. Diferența este că la Zadarma configurezi totul singur, iar aplicația nu este gândită pentru apelurile din penitenciar (reconectare, sunat pe silențios, ajutor la trecerea numărului pe listă).'),
         ('Care este mai ieftin?', 'Numărul Zadarma poate costa mai puțin pe lună, dar trebuie să-l configurezi și să-l întreții singur. ZdupCall costă de la ' + F['pret_an_pe_luna'] + ' lei/lună (contract anual) sau ' + F['pret_prepaid'] + ' lei/lună fără contract, cu tot cu activare, aplicație și suport. Economia mare vine oricum din tariful penitenciarului către fix, nu din abonament.'),
@@ -501,7 +501,7 @@ def vs_page():
 {crumb_html}
 <div class="hero"><h1>ZdupCall vs Zadarma</h1><p>Ambele îți dau un număr fix românesc. Zadarma este un furnizor internațional de numere virtuale pentru firme; ZdupCall este făcut special pentru familiile care primesc apeluri din penitenciar. Iată diferențele, cinstit.</p></div>
 <section class="card"><h2>Comparație</h2>
-<div class="table-wrap" role="region" tabindex="0" aria-label="Informații Zadarma preluate de pe zadarma"><table><caption>Informații Zadarma preluate de pe zadarma.com la {ZADARMA_VERIFICAT}; pot fi modificate de furnizor.</caption>
+<div class="table-wrap cmp-wrap" role="region" tabindex="0" aria-label="Comparație ZdupCall și Zadarma"><table class="cmp"><caption>Informații Zadarma preluate de pe zadarma.com la {ZADARMA_VERIFICAT}; pot fi modificate de furnizor.</caption>
 <thead><tr><th scope="col">Criteriu</th><th scope="col">ZdupCall</th><th scope="col">Zadarma</th></tr></thead><tbody>{tbl}</tbody></table></div></section>
 <section class="card"><h2>Când e mai bună fiecare variantă</h2>
 <ul><li><strong>Alege Zadarma</strong> dacă te pricepi la telefonie VoIP, vrei un număr pentru firmă, PBX sau mai multe linii, și nu ai nevoie de ajutor la configurare.</li>
@@ -548,6 +548,16 @@ def patch_manual():
 
 
 SITE_CSS = '''/* elemente comune pentru paginile generate */
+.cmp th,.cmp td{white-space:normal;vertical-align:top}.cmp td.zd{background:#eef6f1}
+@media(max-width:700px){.cmp-wrap{overflow:visible}.cmp thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.cmp,.cmp tbody,.cmp tr,.cmp th,.cmp td,.cmp caption{display:block;width:auto}
+.cmp caption{margin-bottom:.75rem;text-align:left}
+.cmp tr{background:#fff;border:1px solid #e3ddcf;border-radius:16px;padding:14px 16px;margin-bottom:12px}
+.cmp th[scope=row]{font-family:'Fraunces',Georgia,serif;font-size:1.15rem;color:#0b3d26;padding:0 0 10px;border:0}
+.cmp td{padding:10px 12px;border:0;border-radius:10px;line-height:1.45}
+.cmp td::before{content:attr(data-label);display:block;font-weight:800;font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;margin-bottom:2px;color:#0f6b3e}
+.cmp td+td{margin-top:6px;background:#f6f3ec}.cmp td+td::before{color:#5b4a26}}
+
 header.zhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .crumbs{font-size:.9rem;color:#40584b;margin-bottom:.5rem}.crumbs a{color:#40584b}
 .note{font-size:.92rem;color:#40584b}

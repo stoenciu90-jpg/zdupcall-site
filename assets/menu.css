@@ -24,3 +24,4 @@ header:has(> .zmenu),header:has(nav > .zmenu){display:flex;justify-content:space
 .site-header > nav{flex-wrap:nowrap!important}
 .zmenu li{display:flex;align-items:center}.zmenu ul a{margin:0!important;padding-top:0;padding-bottom:0}
 .js #zmenu-list li{display:block}
+.zmenu li{margin:0!important}

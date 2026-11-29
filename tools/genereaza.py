@@ -158,7 +158,7 @@ def faq_block(qas):
 
 CTA = f'''<section class="card cta"><h2>Primești apelurile pe mobil, pe un număr fix</h2>
 <p>Familia primește un număr fix 021, pe care persoana dragă îl poate apela din penitenciar la tariful pentru fix. Apelurile sună în aplicația ZdupCall, chiar și cu telefonul pe silențios, iar dacă pică internetul, apelul se reconectează singur.</p>
-<p><strong>{F['pret_luna']} lei/lună</strong> sau <strong>{F['pret_an']} lei/an</strong> ({F['pret_an_pe_luna']} lei/lună), fără contract pe termen lung.</p>
+<p>Cu contract pe 12 luni: <strong>{F['pret_luna']} lei/lună</strong> sau <strong>{F['pret_an']} lei/an</strong> ({F['pret_an_pe_luna']} lei/lună). Fără contract: <strong>{F['pret_prepaid']} lei/lună</strong>, prepaid, renunți oricând.</p>
 <p><a class="button" href="/descarca/">Descarcă aplicația</a> <a class="button ghost" href="{F['whatsapp_link'][0]}">Scrie-ne pe WhatsApp</a></p>
 </section>'''
 
@@ -174,7 +174,7 @@ CALC = '''<section id="calculator" class="zdup-calculator" data-calculator data-
       <label for="calc-days">Zile pe săptămână <output id="calc-days-out" for="calc-days">7</output></label>
       <input id="calc-days" type="range" min="1" max="7" value="7" disabled>
       <label for="calc-plan-select">Abonamentul familiei</label>
-      <select id="calc-plan-select" disabled><option value="luna">Lunar · {pl} lei/lună</option><option value="an">Anual · {pa} lei/an</option></select>
+      <select id="calc-plan-select" disabled><option value="luna">Contract 12 luni, plată lunară · {pl} lei/lună</option><option value="an">Contract 12 luni, plată anuală · {pa} lei/an</option><option value="prepaid">Fără contract, prepaid · {pp} lei/lună</option></select>
       <p id="calc-status" role="status">Se încarcă tarifele…</p>
       <noscript><p>Activează JavaScript pentru a folosi calculatorul.</p></noscript>
       <ul id="calc-operators" hidden></ul>
@@ -187,7 +187,7 @@ CALC = '''<section id="calculator" class="zdup-calculator" data-calculator data-
         <div><dt>Rămâne după abonament, pe lună</dt><dd id="calc-net">—</dd></div>
       </dl>
       <p id="calc-net-note" aria-live="polite" hidden>La atât de puține minute abonamentul nu se scoate încă.</p>
-      <p class="calc-plan"><strong>Abonament ZdupCall</strong><br>{pl} lei/lună sau {pa} lei/an, plătit separat de familie.</p>
+      <p class="calc-plan"><strong>Abonament ZdupCall</strong><br>Cu contract pe 12 luni: {pl} lei/lună sau {pa} lei/an. Fără contract: {pp} lei/lună, prepaid.</p>
     </div>
   </div>
   <p class="calc-note">Tarife: {src}. Calculul folosește 4,33 săptămâni pe lună; factura efectivă poate diferi de estimare.</p>
@@ -251,7 +251,7 @@ def unit_pages():
         faq_html, faq_s = faq_block([
             (f'Cât costă un minut de la {nume} către un număr fix?', f'{lei(fix)} lei pe minut, cu TVA, prin operatorul {e(c["operator"])}' + (f'. La această unitate lucrează mai mulți operatori: {ops_txt}' if multi else '') + f'. Sursa: {SURSA_TARIFE}.'),
             (f'Cât costă un minut de la {nume} către mobil?', f'{lei(mob)} lei pe minut, adică de {ratio:.1f} ori mai mult decât către fix.'.replace('.', ',', 1) if False else f'{lei(mob)} lei pe minut — de aproximativ {str(round(ratio, 1)).replace(".", ",")} ori mai mult decât către fix.'),
-            ('Cât costă pe lună 30 de minute pe zi?', f'Către mobil: {lei(900 * mob)} lei; către fix: {lei(900 * fix)} lei (30 de zile). Diferența rămâne în familie; abonamentul ZdupCall costă {F["pret_luna"]} lei/lună.'),
+            ('Cât costă pe lună 30 de minute pe zi?', f'Către mobil: {lei(900 * mob)} lei; către fix: {lei(900 * fix)} lei (30 de zile). Diferența rămâne în familie; abonamentul ZdupCall costă de la {F["pret_an_pe_luna"]} lei/lună.'),
             (f'Care este telefonul pentru programarea vizitelor la {nume}?', (f'{e(info["vizite"])}, potrivit paginii oficiale ANP. ' if info.get('vizite') else '') + f'Vizitele și comunicările online se pot programa și pe platforma ANP: programare-vizita.anp.gov.ro. Verifică mereu datele pe <a href="{anp_contact}">pagina oficială a unității</a>.'),
             ('Cum primesc pe mobil apelurile de la penitenciar?', f'Cu ZdupCall primești un număr fix 021. Persoana dragă îl trece pe lista numerelor pe care le apelează, după regulile unității, iar apelurile sună în aplicația ZdupCall de pe telefonul tău, chiar și pe silențios.'),
             ('ZdupCall are legătură cu ANP sau cu penitenciarul?', 'Nu. ZdupCall este un serviciu privat de telefonie pentru familii. Tarifele apelurilor din penitenciar sunt stabilite de operatorii din unitate; noi îți oferim un număr fix pe care le primești mai ieftin.'),
@@ -274,7 +274,7 @@ def unit_pages():
 </section>
 
 <section class="card"><h2>Cât costă o lună de apeluri</h2>
-<table><caption>Estimare pentru 30 de zile la tariful {e(c['operator'])}. Ultima coloană scade abonamentul lunar ZdupCall ({F['pret_luna']} lei).</caption>
+<table><caption>Estimare pentru 30 de zile la tariful {e(c['operator'])}. Ultima coloană scade abonamentul ZdupCall de {F['pret_luna']} lei/lună (contract 12 luni).</caption>
 <thead><tr><th scope="col">Cât vorbiți</th><th scope="col">Către mobil</th><th scope="col">Către fix</th><th scope="col">Diferența</th><th scope="col">Rămâne după abonament</th></tr></thead><tbody>{lunar}</tbody></table>
 </section>
 
@@ -283,7 +283,7 @@ def unit_pages():
 {lipsa}<p class="note">Date preluate de pe pagina oficială ANP a unității, verificate la {e(I['verificat'])}. Programul și numerele se pot schimba; verifică pe anp.gov.ro înainte de vizită.</p>
 </section>
 
-{CALC.format(uid=uid, pl=F['pret_luna'], pa=F['pret_an'], src=SURSA_TARIFE)}
+{CALC.format(uid=uid, pl=F['pret_luna'], pa=F['pret_an'], pp=F['pret_prepaid'], src=SURSA_TARIFE)}
 
 <section class="card"><h2>Cum primești apelurile pe mobil</h2>
 <ol><li><strong>Primești un număr fix 021</strong> de la ZdupCall și instalezi aplicația pe Android (<a href="/ghid-instalare/">ghid pas cu pas</a>).</li>
@@ -369,10 +369,10 @@ def legal_pages():
 <h2>1. Cine suntem</h2><p>Serviciul ZdupCall („Serviciul”) este furnizat de {furn} („Furnizorul”). Contact: {c}.</p>
 <h2>2. Ce este Serviciul</h2><p>ZdupCall îți pune la dispoziție un număr de telefon fix (021) și aplicația ZdupCall, prin care primești pe telefonul mobil apelurile făcute către acest număr, inclusiv apelurile persoanelor private de libertate efectuate prin operatorii din unitățile penitenciare. ZdupCall primește apeluri; nu permite apeluri de ieșire.</p>
 <p>ZdupCall nu este afiliat Administrației Naționale a Penitenciarelor (ANP) sau vreunei unități. Aprobarea numărului, durata și programul convorbirilor, precum și tarifele plătite de persoana privată de libertate țin exclusiv de unitate și de operatorul acesteia.</p>
-<h2>3. Prețuri și plată</h2><p>Abonament lunar: {F['pret_luna']} lei/lună. Abonament anual: {F['pret_an']} lei/an. Prețurile includ toate taxele aplicabile. Plata se face în avans, pentru perioada aleasă, prin transfer bancar sau în numerar, cu document de plată. Vom adăuga și alte modalități de plată, care vor fi afișate pe această pagină. Serviciul este activ până la data până la care a fost plătit.</p>
+<h2>3. Variante, prețuri și plată</h2><ul><li><strong>Fără contract (prepaid)</strong>: {F['pret_prepaid']} lei/lună, plătit în avans pentru fiecare lună. Renunți oricând, pur și simplu nu mai plătești luna următoare.</li><li><strong>Contract pe 12 luni, plată lunară</strong>: {F['pret_luna']} lei/lună.</li><li><strong>Contract pe 12 luni, plată anuală</strong>: {F['pret_an']} lei/an.</li></ul><p>Prețurile includ toate taxele aplicabile. Plata se face în avans, pentru perioada aleasă, prin transfer bancar sau în numerar, cu document de plată. Vom adăuga și alte modalități de plată, care vor fi afișate pe această pagină. Serviciul este activ până la data până la care a fost plătit.</p>
 <h2>4. Activare</h2><p>După confirmarea plății, primești numărul fix și un cod QR de activare pentru aplicație. Activarea poate necesita reinstalarea aplicației și scanarea unui cod nou la actualizările majore; te ajutăm pe WhatsApp.</p>
-<h2>5. Durată și încetare</h2><p>Nu există perioadă minimă contractuală. Poți renunța oricând; abonamentul nu se prelungește automat fără plata ta. La încetare, numărul poate fi atribuit altui client după o perioadă de eliberare, iar istoricul tău nu va fi vizibil noului client.</p>
-<h2>6. Dreptul de retragere</h2><p>Dacă ai încheiat contractul la distanță, ai dreptul să te retragi în 14 zile, fără motiv. Detalii și formular: <a href="/retragere/">Dreptul de retragere</a>.</p>
+<h2>5. Durată și încetare</h2><p>Varianta prepaid nu are perioadă minimă: serviciul durează cât ai plătit. Variantele cu contract au durata de 12 luni. Sumele plătite nu se returnează, cu excepția dreptului de retragere de 14 zile (punctul 6). Înainte de finalul contractului te anunțăm, iar contractul nu se prelungește fără acordul tău. La încetare, numărul poate fi atribuit altui client după o perioadă de eliberare, iar istoricul tău nu va fi vizibil noului client.</p>
+<h2>6. Dreptul de retragere</h2><p>Dacă ai încheiat contractul la distanță, ai dreptul să te retragi în 14 zile, fără motiv. Dacă ai cerut pornirea imediată a serviciului, plătești doar zilele folosite până la retragere. Detalii și formular: <a href="/retragere/">Dreptul de retragere</a>.</p>
 <h2>7. Funcționare și limite</h2><p>Serviciul depinde de conexiunea la internet a telefonului tău, de setările telefonului (notificări, economisirea bateriei) și de rețeaua operatorilor. Depunem toate eforturile pentru ca apelurile să sune și să se reconecteze automat, dar nu putem garanta funcționarea în lipsa conexiunii sau în cazul întreruperilor operatorilor terți.</p>
 <h2>8. Folosirea corectă</h2><p>Serviciul se folosește doar în scopuri legale și cu respectarea regulilor unităților penitenciare. Ne rezervăm dreptul de a suspenda contul în caz de folosire abuzivă.</p>
 <h2>9. Date personale</h2><p>Prelucrăm datele conform <a href="/confidentialitate/">Politicii de confidențialitate</a>.</p>
@@ -405,7 +405,9 @@ def legal_pages():
 <h2>Cum te retragi</h2><ol>
 <li>Completează formularul de mai jos și apasă „Trimite cererea de retragere”. Se deschide WhatsApp cu mesajul gata completat; trimite-l.</li>
 <li>Îți confirmăm primirea pe același canal, cu data și ora înregistrării.</li>
-<li>Îți returnăm banii în cel mult 14 zile de la primirea cererii, prin transfer bancar în contul indicat de tine sau, dacă ai plătit în numerar, în numerar ori prin transfer, cum preferi. Dacă ai cerut expres ca serviciul să înceapă în perioada de retragere, se poate reține contravaloarea zilelor deja furnizate.</li></ol>
+<li>Îți returnăm banii în cel mult 14 zile de la primirea cererii, prin transfer bancar în contul indicat de tine sau, dacă ai plătit în numerar, în numerar ori prin transfer, cum preferi.</li></ol>
+<h2>Pornirea imediată a serviciului</h2><p>Numărul și aplicația se activează imediat, la cererea ta expresă. La activare îți cerem confirmarea scrisă (pe WhatsApp sau pe contract) că vrei pornirea imediată și că știi că, dacă te retragi în cele 14 zile, plătești contravaloarea zilelor deja folosite, proporțional cu prețul variantei alese. Restul sumei îți este returnat.</p>
+<p>După expirarea celor 14 zile nu se mai returnează sume plătite.</p>
 <form class="retragere" id="retragere" action="{F['whatsapp_link'][0]}" method="get" target="_blank">
 <label for="r-nume">Nume și prenume</label><input id="r-nume" name="nume" required autocomplete="name">
 <label for="r-tel">Telefon de contact</label><input id="r-tel" name="telefon" required inputmode="tel" autocomplete="tel">
@@ -452,7 +454,7 @@ def vs_page():
     rows = [
         ('Pentru cine este', 'Familiile persoanelor private de libertate', 'Firme și persoane care vor un număr virtual general (call center, PBX, redirecționare)'),
         ('Număr fix românesc', 'Da, 021 (București)', 'Da, numere din mai multe județe; de la circa 2 USD/lună pentru unele zone (ex. Mehedinți)'),
-        ('Preț', f'{F["pret_luna"]} lei/lună sau {F["pret_an"]} lei/an, totul inclus', 'Abonament lunar pe număr, afișat în USD cu taxe incluse'),
+        ('Preț', f'{F["pret_prepaid"]} lei/lună fără contract sau de la {F["pret_an_pe_luna"]} lei/lună cu contract pe 12 luni, totul inclus', 'Abonament lunar pe număr, afișat în USD cu taxe incluse'),
         ('Apeluri primite', 'Incluse', 'Gratuite pentru numerele virtuale, potrivit Zadarma'),
         ('Activare', 'Te ajutăm noi, pe WhatsApp, în limba română; primești cod QR', 'Cont online, adresă în zona numărului, verificare a datelor, configurare SIP/PBX făcută de tine'),
         ('Aplicație', 'ZdupCall, făcută pentru un singur lucru: să sune sigur apelul de la penitenciar, și pe silențios', 'Aplicații Zadarma pentru iOS, Android, macOS și Windows, cu multe funcții de business'),
@@ -463,7 +465,7 @@ def vs_page():
     tbl = ''.join(f'<tr><th scope="row">{e(a)}</th><td>{e(b)}</td><td>{e(c)}</td></tr>' for a, b, c in rows)
     faq_html, faq_s = faq_block([
         ('Pot folosi Zadarma pentru apelurile din penitenciar?', 'Tehnic, da: orice număr fix românesc poate primi apeluri. Diferența este că la Zadarma configurezi totul singur, iar aplicația nu este gândită pentru apelurile din penitenciar (reconectare, sunat pe silențios, ajutor la trecerea numărului pe listă).'),
-        ('Care este mai ieftin?', 'Numărul Zadarma poate costa mai puțin pe lună, dar trebuie să-l configurezi și să-l întreții singur. ZdupCall costă ' + F['pret_luna'] + ' lei/lună cu tot cu activare, aplicație și suport. Economia mare vine oricum din tariful penitenciarului către fix, nu din abonament.'),
+        ('Care este mai ieftin?', 'Numărul Zadarma poate costa mai puțin pe lună, dar trebuie să-l configurezi și să-l întreții singur. ZdupCall costă de la ' + F['pret_an_pe_luna'] + ' lei/lună (contract anual) sau ' + F['pret_prepaid'] + ' lei/lună fără contract, cu tot cu activare, aplicație și suport. Economia mare vine oricum din tariful penitenciarului către fix, nu din abonament.'),
         ('Prețurile Zadarma sunt actuale?', f'Le-am preluat de pe zadarma.com la {date.today().strftime("%d.%m.%Y")}. Verifică prețul curent pe site-ul lor înainte să decizi.'),
     ])
     body = head('ZdupCall vs Zadarma: ce număr fix alegi pentru apelurile din penitenciar',
@@ -541,7 +543,7 @@ def write_static(paths):
     units = sorted(T['penitenciare'], key=lambda u: NUME[u['id']])
     llms = f'''# ZdupCall
 
-> ZdupCall oferă familiilor persoanelor private de libertate din România un număr de telefon fix (021) pe care primesc, pe telefonul mobil, apelurile din penitenciar. Apelurile către fix costă mult mai puțin decât cele către mobil (tarife ANP 2026). Aplicația sună și pe silențios și reconectează automat apelurile. Abonament: {F['pret_luna']} lei/lună sau {F['pret_an']} lei/an. Furnizor: {F['denumire']}, CUI {F['cui']}. ZdupCall nu este afiliat ANP.
+> ZdupCall oferă familiilor persoanelor private de libertate din România un număr de telefon fix (021) pe care primesc, pe telefonul mobil, apelurile din penitenciar. Apelurile către fix costă mult mai puțin decât cele către mobil (tarife ANP 2026). Aplicația sună și pe silențios și reconectează automat apelurile. Abonament: {F['pret_prepaid']} lei/lună fără contract (prepaid), sau cu contract pe 12 luni {F['pret_luna']} lei/lună ori {F['pret_an']} lei/an. Furnizor: {F['denumire']}, CUI {F['cui']}. ZdupCall nu este afiliat ANP.
 
 ## Pagini principale
 - [Acasă]({SITE}/): ce este ZdupCall, prețuri, calculator de economii, întrebări frecvente

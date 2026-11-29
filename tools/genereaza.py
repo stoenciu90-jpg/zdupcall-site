@@ -493,7 +493,7 @@ def legal_strip():
 <div class="legal-strip" style="max-width:1160px;margin:0 auto;padding:0 24px 40px;font-size:14px;color:#4E5F56">
 <p><a href="/termeni-si-conditii/">Termeni și condiții</a> · <a href="/confidentialitate/">Confidențialitate</a> · <a href="/cookies/">Cookie-uri</a> · <a href="/retragere/">Dreptul de retragere</a> · <a href="/recenzii/">Recenzii</a> · <a href="/zdupcall-vs-zadarma/">ZdupCall vs Zadarma</a> · <a href="/ghid-instalare/">Ghid de instalare</a></p>
 <p style="display:flex;align-items:center;gap:16px;flex-wrap:wrap"><a href="https://reclamatiisal.anpc.ro/" rel="nofollow noopener" target="_blank"><img src="/assets/img/anpc-sal.png" width="201" height="50" alt="ANPC — Soluționarea alternativă a litigiilor (SAL)"></a> <a href="https://anpc.ro/" rel="nofollow noopener" target="_blank">ANPC</a></p>
-<p>Furnizor: {e(F['denumire'])} · CUI {e(F['cui'])} · {e(F['registru'])} · {e(F['sediu'])}. ZdupCall nu este afiliat Administrației Naționale a Penitenciarelor (ANP) sau vreunei unități penitenciare.</p>
+<p>Furnizor: {e(F['denumire'])} · CUI {e(F['cui'])} · {e(F['registru'])} · {e(F['sediu'])} · E-mail: <a href="mailto:{F['email']}">{F['email']}</a>. ZdupCall nu este afiliat Administrației Naționale a Penitenciarelor (ANP) sau vreunei unități penitenciare.</p>
 </div>
 <!-- legal:end -->"""
 

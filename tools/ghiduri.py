@@ -272,7 +272,7 @@ def build(G):
                   'Ghiduri practice despre telefon, tarife, vizite, pachete și comunicarea online în penitenciarele din România, cu surse ANP.',
                   path, [G.ORG, crumb_s, il]) + f'''<main>
 {crumb_html}
-<div class="hero"><h1>Ghiduri pentru familii</h1><p>Răspunsuri practice despre telefon, vizite și pachete în penitenciarele din România, cu trimiteri la regulament și la paginile oficiale ANP.</p></div>
+<div class="hero"><h1>Ghiduri pentru familii</h1><p>Răspunsuri practice despre telefon, vizite și pachete în penitenciarele din România, cu trimiteri la regulament și la paginile oficiale ANP. Scrise de ZdupCall, primul serviciu din România creat special pentru familiile persoanelor private de libertate.</p></div>
 <section class="card"><ul class="unit-list">{cards}</ul></section>
 {G.CTA}
 </main>

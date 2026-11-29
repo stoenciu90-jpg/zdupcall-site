@@ -1,4 +1,14 @@
 /* elemente comune pentru paginile generate */
+.cmp th,.cmp td{white-space:normal;vertical-align:top}.cmp td.zd{background:#eef6f1}
+@media(max-width:700px){.cmp-wrap{overflow:visible}.cmp thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.cmp,.cmp tbody,.cmp tr,.cmp th,.cmp td,.cmp caption{display:block;width:auto}
+.cmp caption{margin-bottom:.75rem;text-align:left}
+.cmp tr{background:#fff;border:1px solid #e3ddcf;border-radius:16px;padding:14px 16px;margin-bottom:12px}
+.cmp th[scope=row]{font-family:'Fraunces',Georgia,serif;font-size:1.15rem;color:#0b3d26;padding:0 0 10px;border:0}
+.cmp td{padding:10px 12px;border:0;border-radius:10px;line-height:1.45}
+.cmp td::before{content:attr(data-label);display:block;font-weight:800;font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;margin-bottom:2px;color:#0f6b3e}
+.cmp td+td{margin-top:6px;background:#f6f3ec}.cmp td+td::before{color:#5b4a26}}
+
 header.zhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .crumbs{font-size:.9rem;color:#40584b;margin-bottom:.5rem}.crumbs a{color:#40584b}
 .note{font-size:.92rem;color:#40584b}

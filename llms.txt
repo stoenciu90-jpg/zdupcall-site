@@ -1,6 +1,6 @@
 # ZdupCall
 
-> ZdupCall oferă familiilor persoanelor private de libertate din România un număr de telefon fix (021 sau 031) pe care primesc, pe telefonul mobil, apelurile din penitenciar. Apelurile către fix costă mult mai puțin decât cele către mobil (tarife ANP 2026). Apelurile se primesc în aplicație oriunde în lume, prin internet. Abonament: 59,99 lei/lună fără contract (prepaid), sau cu contract pe 12 luni 49,99 lei/lună ori 499,99 lei/an. Furnizor: MARIN I. ROBERT-LUCIAN I.I., CUI 27006293. ZdupCall nu este afiliat ANP.
+> ZdupCall este primul serviciu din România creat special pentru familiile persoanelor private de libertate: un număr fix 021 sau 031 pe care primești apelurile din penitenciar direct pe mobil. Serviciul oferă familiilor un număr de telefon fix (021 sau 031) pe care primesc, pe telefonul mobil, apelurile din penitenciar. Apelurile către fix costă mult mai puțin decât cele către mobil (tarife ANP 2026). Apelurile se primesc în aplicație oriunde în lume, prin internet. Abonament: 59,99 lei/lună fără contract (prepaid), sau cu contract pe 12 luni 49,99 lei/lună ori 499,99 lei/an. Furnizor: MARIN I. ROBERT-LUCIAN I.I., CUI 27006293. ZdupCall nu este afiliat ANP.
 
 ## Pagini principale
 - [Acasă](https://zdupcall.ro/): ce este ZdupCall, prețuri, calculator de economii, întrebări frecvente

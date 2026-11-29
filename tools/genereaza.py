@@ -164,7 +164,7 @@ def crumbs(items):
     return f'<nav class="crumbs" aria-label="Fir de navigare">{vis}</nav>', sch
 
 
-ORG = {'@type': 'Organization', '@id': SITE + '/#org', 'name': 'ZdupCall', 'url': SITE + '/', 'logo': SITE + '/icon-512.png',
+ORG = {'@type': 'Organization', '@id': SITE + '/#org', 'name': 'ZdupCall', 'description': 'Primul serviciu din România creat special pentru familiile persoanelor private de libertate: număr fix 021 sau 031 pe care primești apelurile din penitenciar pe mobil.', 'url': SITE + '/', 'logo': SITE + '/icon-512.png',
        'legalName': F['denumire'], 'taxID': F['cui'],
        'contactPoint': [{'@type': 'ContactPoint', 'telephone': '+4' + ''.join(c for c in n if c.isdigit()), 'contactType': 'customer service',
                          'availableLanguage': 'ro'} for n in F['whatsapp']]}
@@ -178,7 +178,7 @@ def faq_block(qas):
 
 
 CTA = f'''<section class="card cta"><h2>Primești apelurile pe mobil, pe un număr fix</h2>
-<p>Familia primește un număr fix 021 sau 031, pe care persoana dragă îl poate apela din penitenciar la tariful pentru fix. Apelurile sună în aplicația ZdupCall de pe telefonul tău, oriunde ai internet, în România sau în străinătate. Soneria merge și pe silențios dacă îi dai aplicației acces la „Nu deranja”.</p>
+<p><strong>Primul serviciu din România creat special pentru familiile persoanelor private de libertate.</strong> Familia primește un număr fix 021 sau 031, pe care persoana dragă îl poate apela din penitenciar la tariful pentru fix. Apelurile sună în aplicația ZdupCall de pe telefonul tău, oriunde ai internet, în România sau în străinătate. Soneria merge și pe silențios dacă îi dai aplicației acces la „Nu deranja”.</p>
 <p>Cu contract pe 12 luni: <strong>{F['pret_luna']} lei/lună</strong> sau <strong>{F['pret_an']} lei/an</strong> ({F['pret_an_pe_luna']} lei/lună). Fără contract: <strong>{F['pret_prepaid']} lei/lună</strong>, prepaid, renunți oricând.</p>
 <p><a class="button" href="/descarca/">Descarcă aplicația</a> <a class="button ghost" href="{F['whatsapp_link'][0]}">Scrie-ne pe WhatsApp</a></p>
 </section>'''
@@ -508,7 +508,7 @@ def vs_page():
                 'Comparație ZdupCall și Zadarma pentru familiile care primesc apeluri din penitenciar: preț, activare, aplicație, reconectare, suport în limba română.',
                 path, [ORG, crumb_s, faq_s]) + f"""<main>
 {crumb_html}
-<div class="hero"><h1>ZdupCall vs Zadarma</h1><p>Ambele îți dau un număr fix românesc. Zadarma este un furnizor internațional de numere virtuale pentru firme; ZdupCall este făcut special pentru familiile care primesc apeluri din penitenciar. Iată diferențele, cinstit.</p></div>
+<div class="hero"><h1>ZdupCall vs Zadarma</h1><p>Ambele îți dau un număr fix românesc. Zadarma este un furnizor internațional de numere virtuale pentru firme; ZdupCall este primul serviciu din România creat special pentru familiile persoanelor private de libertate. Iată diferențele, cinstit.</p></div>
 <section class="card"><h2>Comparație</h2>
 <div class="table-wrap cmp-wrap" role="region" tabindex="0" aria-label="Comparație ZdupCall și Zadarma"><table class="cmp"><caption>Informații Zadarma preluate de pe zadarma.com la {ZADARMA_VERIFICAT}; pot fi modificate de furnizor.</caption>
 <thead><tr><th scope="col">Criteriu</th><th scope="col">ZdupCall</th><th scope="col">Zadarma</th></tr></thead><tbody>{tbl}</tbody></table></div></section>
@@ -608,7 +608,7 @@ def write_static(paths):
     units = sorted(T['penitenciare'], key=lambda u: NUME[u['id']])
     llms = f'''# ZdupCall
 
-> ZdupCall oferă familiilor persoanelor private de libertate din România un număr de telefon fix (021 sau 031) pe care primesc, pe telefonul mobil, apelurile din penitenciar. Apelurile către fix costă mult mai puțin decât cele către mobil (tarife ANP 2026). Apelurile se primesc în aplicație oriunde în lume, prin internet. Abonament: {F['pret_prepaid']} lei/lună fără contract (prepaid), sau cu contract pe 12 luni {F['pret_luna']} lei/lună ori {F['pret_an']} lei/an. Furnizor: {F['denumire']}, CUI {F['cui']}. ZdupCall nu este afiliat ANP.
+> ZdupCall este primul serviciu din România creat special pentru familiile persoanelor private de libertate: un număr fix 021 sau 031 pe care primești apelurile din penitenciar direct pe mobil. Serviciul oferă familiilor un număr de telefon fix (021 sau 031) pe care primesc, pe telefonul mobil, apelurile din penitenciar. Apelurile către fix costă mult mai puțin decât cele către mobil (tarife ANP 2026). Apelurile se primesc în aplicație oriunde în lume, prin internet. Abonament: {F['pret_prepaid']} lei/lună fără contract (prepaid), sau cu contract pe 12 luni {F['pret_luna']} lei/lună ori {F['pret_an']} lei/an. Furnizor: {F['denumire']}, CUI {F['cui']}. ZdupCall nu este afiliat ANP.
 
 ## Pagini principale
 - [Acasă]({SITE}/): ce este ZdupCall, prețuri, calculator de economii, întrebări frecvente

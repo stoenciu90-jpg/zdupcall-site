@@ -13,6 +13,8 @@ from datetime import date
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://zdupcall.ro'
 AZI = date.today().isoformat()
+ZADARMA_VERIFICAT = '29.11.2026'
+LEGAL_DATA = '29.11.2026'  # schimba cand modifici textele legale
 
 F = json.load(open(os.path.join(ROOT, 'tools/firma.json'), encoding='utf-8'))
 T = json.load(open(os.path.join(ROOT, 'date/penitenciare-tarife.json'), encoding='utf-8'))
@@ -123,7 +125,7 @@ def footer():
 <p><strong>ZdupCall</strong> — număr fix pentru apelurile din penitenciar, pe mobil. WhatsApp: {wa}{mail}</p>
 <p>Furnizor: {e(F['denumire'])} · CUI {e(F['cui'])} · {e(F['registru'])} · {e(F['sediu'])}</p>
 <p><a href="/termeni-si-conditii/">Termeni și condiții</a> · <a href="/confidentialitate/">Politica de confidențialitate</a> · <a href="/cookies/">Politica de cookie-uri</a> · <a href="/retragere/">Dreptul de retragere</a> · <a href="/telefonia-in-penitenciare/">Tarife pe penitenciare</a> · <a href="/zdupcall-vs-zadarma/">ZdupCall vs Zadarma</a></p>
-<p class="anpc"><a href="https://reclamatiisal.anpc.ro/" rel="nofollow noopener" target="_blank"><img src="/assets/img/anpc-sal.png" width="201" height="50" alt="ANPC — Soluționarea alternativă a litigiilor (SAL)"></a> <a href="https://anpc.ro/" rel="nofollow noopener" target="_blank">ANPC — Autoritatea Națională pentru Protecția Consumatorilor</a></p>
+<p class="anpc"><a href="https://reclamatiisal.anpc.ro/" rel="nofollow noopener" target="_blank"><img src="/assets/img/anpc-sal.png" width="250" height="50" alt="ANPC — Soluționarea alternativă a litigiilor (SAL)"></a> <a href="https://anpc.ro/" rel="nofollow noopener" target="_blank">ANPC — Autoritatea Națională pentru Protecția Consumatorilor</a></p>
 <p>ZdupCall nu este afiliat Administrației Naționale a Penitenciarelor (ANP) sau vreunei unități penitenciare. Informațiile despre unități provin din surse publice ANP și pot fi modificate de acestea.</p>
 </footer>
 '''
@@ -157,7 +159,7 @@ def faq_block(qas):
 
 
 CTA = f'''<section class="card cta"><h2>Primești apelurile pe mobil, pe un număr fix</h2>
-<p>Familia primește un număr fix 021, pe care persoana dragă îl poate apela din penitenciar la tariful pentru fix. Apelurile sună în aplicația ZdupCall, chiar și cu telefonul pe silențios, iar dacă pică internetul, apelul se reconectează singur.</p>
+<p>Familia primește un număr fix 021, pe care persoana dragă îl poate apela din penitenciar la tariful pentru fix. Apelurile sună în aplicația ZdupCall de pe telefonul tău, oriunde ai internet. Soneria merge și pe silențios dacă îi dai aplicației acces la „Nu deranja”.</p>
 <p>Cu contract pe 12 luni: <strong>{F['pret_luna']} lei/lună</strong> sau <strong>{F['pret_an']} lei/an</strong> ({F['pret_an_pe_luna']} lei/lună). Fără contract: <strong>{F['pret_prepaid']} lei/lună</strong>, prepaid, renunți oricând.</p>
 <p><a class="button" href="/descarca/">Descarcă aplicația</a> <a class="button ghost" href="{F['whatsapp_link'][0]}">Scrie-ne pe WhatsApp</a></p>
 </section>'''
@@ -253,7 +255,7 @@ def unit_pages():
             (f'Cât costă un minut de la {nume} către mobil?', f'{lei(mob)} lei pe minut, adică de {ratio:.1f} ori mai mult decât către fix.'.replace('.', ',', 1) if False else f'{lei(mob)} lei pe minut — de aproximativ {str(round(ratio, 1)).replace(".", ",")} ori mai mult decât către fix.'),
             ('Cât costă pe lună 30 de minute pe zi?', f'Către mobil: {lei(900 * mob)} lei; către fix: {lei(900 * fix)} lei (30 de zile). Diferența rămâne în familie; abonamentul ZdupCall costă de la {F["pret_an_pe_luna"]} lei/lună.'),
             (f'Care este telefonul pentru programarea vizitelor la {nume}?', (f'{e(info["vizite"])}, potrivit paginii oficiale ANP. ' if info.get('vizite') else '') + f'Vizitele și comunicările online se pot programa și pe platforma ANP: programare-vizita.anp.gov.ro. Verifică mereu datele pe <a href="{anp_contact}">pagina oficială a unității</a>.'),
-            ('Cum primesc pe mobil apelurile de la penitenciar?', f'Cu ZdupCall primești un număr fix 021. Persoana dragă îl trece pe lista numerelor pe care le apelează, după regulile unității, iar apelurile sună în aplicația ZdupCall de pe telefonul tău, chiar și pe silențios.'),
+            ('Cum primesc pe mobil apelurile de la penitenciar?', f'Cu ZdupCall primești un număr fix 021. Persoana dragă îl trece pe lista numerelor pe care le apelează, după regulile unității, iar apelurile sună în aplicația ZdupCall de pe telefonul tău, oriunde ai internet. Pentru sonerie pe silențios, aplicația are nevoie de acces la „Nu deranja”.'),
             ('ZdupCall are legătură cu ANP sau cu penitenciarul?', 'Nu. ZdupCall este un serviciu privat de telefonie pentru familii. Tarifele apelurilor din penitenciar sunt stabilite de operatorii din unitate; noi îți oferim un număr fix pe care le primești mai ieftin.'),
         ])
         schema = [ORG, crumb_s, faq_s, {
@@ -268,14 +270,14 @@ def unit_pages():
 <p><a class="button" href="#calculator">Calculează cât economisești</a></p></div>
 
 <section class="card"><h2>Tarife pentru apeluri la {e(nume)}</h2>
-<table><caption>Lei/minut cu TVA, apeluri către rețele din România. Sursă: {SURSA_TARIFE}.</caption>
-<thead><tr><th scope="col">Operator</th><th scope="col">Către fix</th><th scope="col">Către mobil</th><th scope="col">Diferența</th></tr></thead><tbody>{rows}</tbody></table>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Lei/minut cu TVA, apeluri către rețele din România"><table><caption>Lei/minut cu TVA, apeluri către rețele din România. Sursă: {SURSA_TARIFE}.</caption>
+<thead><tr><th scope="col">Operator</th><th scope="col">Către fix</th><th scope="col">Către mobil</th><th scope="col">Diferența</th></tr></thead><tbody>{rows}</tbody></table></div>
 {'<p class="note">La unitățile cu mai mulți operatori, calculul folosește varianta cu cea mai mică economie, ca estimarea să nu fie umflată.</p>' if multi else ''}
 </section>
 
 <section class="card"><h2>Cât costă o lună de apeluri</h2>
-<table><caption>Estimare pentru 30 de zile la tariful {e(c['operator'])}. Ultima coloană scade abonamentul ZdupCall de {F['pret_luna']} lei/lună (contract 12 luni).</caption>
-<thead><tr><th scope="col">Cât vorbiți</th><th scope="col">Către mobil</th><th scope="col">Către fix</th><th scope="col">Diferența</th><th scope="col">Rămâne după abonament</th></tr></thead><tbody>{lunar}</tbody></table>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Estimare pentru 30 de zile la tariful {e(c['operator'])}"><table><caption>Estimare pentru 30 de zile la tariful {e(c['operator'])}. Ultima coloană scade abonamentul ZdupCall de {F['pret_luna']} lei/lună (contract 12 luni).</caption>
+<thead><tr><th scope="col">Cât vorbiți</th><th scope="col">Către mobil</th><th scope="col">Către fix</th><th scope="col">Diferența</th><th scope="col">Rămâne după abonament</th></tr></thead><tbody>{lunar}</tbody></table></div>
 </section>
 
 <section class="card"><h2>Date de contact {e(nume)}</h2>
@@ -288,7 +290,7 @@ def unit_pages():
 <section class="card"><h2>Cum primești apelurile pe mobil</h2>
 <ol><li><strong>Primești un număr fix 021</strong> de la ZdupCall și instalezi aplicația pe Android (<a href="/ghid-instalare/">ghid pas cu pas</a>).</li>
 <li><strong>Persoana dragă trece numărul pe lista ei de apeluri</strong>, după procedura unității. Personalul îți poate confirma pașii; detalii generale găsești la <a href="https://anp.gov.ro/intrebari-frecvente/" rel="noopener">întrebările frecvente ANP</a>.</li>
-<li><strong>Apelurile sună în aplicație</strong>, oriunde ai fi — chiar și pe silențios. Dacă pică internetul, apelul se reconectează singur.</li></ol>
+<li><strong>Apelurile sună în aplicație</strong>, oriunde ai internet mobil sau Wi-Fi. Vezi în <a href="/ghid-instalare/#permisiuni">ghid</a> setările pentru sonerie și ecran blocat.</li></ol>
 </section>
 
 <section class="card"><h2>Ce trebuie să știi</h2>
@@ -300,7 +302,7 @@ def unit_pages():
 {faq_html}
 
 <section class="card"><h2>Alte unități</h2><ul class="unit-list small">{alte}</ul>
-<p><a href="/telefonia-in-penitenciare/">Vezi toate cele {len(units)} unități și tarifele lor</a></p></section>
+<p><a href="/telefonia-in-penitenciare/">Vezi cele {len(units)} unități cu tarife verificate</a></p></section>
 
 {CTA}
 </main>
@@ -325,13 +327,14 @@ def index_page():
         ('Pot primi apelurile pe mobil dacă am număr fix?', 'Da. Cu ZdupCall numărul este fix, dar apelurile sună în aplicația de pe telefonul tău, oriunde ai fi.'),
     ])
     body = head('Tarife apeluri din penitenciare 2026: fix vs mobil, toate unitățile | ZdupCall',
-                'Tarifele ANP pentru apeluri din toate cele 42 de penitenciare și centre din România: cât costă minutul către fix și către mobil, cu date de contact pentru fiecare unitate.',
+                'Tarifele ANP pentru apeluri din 42 de penitenciare și centre din România cu tarife verificate: cât costă minutul către fix și către mobil, cu date de contact pentru fiecare unitate.',
                 path, [ORG, crumb_s, item_list, faq_s]) + f'''<main>
 {crumb_html}
 <div class="hero"><h1>Tarife pentru apeluri din penitenciare</h1><p>Cât costă un minut de la fiecare penitenciar, centru de detenție și centru educativ din România, către fix și către mobil. Alege unitatea ca să vezi și datele de contact, programarea vizitelor și cât poți economisi.</p><a class="button" href="/#calculator">Deschide calculatorul</a></div>
-<section class="card"><h2>Toate unitățile ({len(units)})</h2>
-<table><caption>Lei/minut cu TVA. Sursă: {SURSA_TARIFE}. La unitățile cu mai mulți operatori este afișat operatorul folosit în calcul.</caption>
-<thead><tr><th scope="col">Unitate</th><th scope="col">Județ</th><th scope="col">Fix</th><th scope="col">Mobil</th></tr></thead><tbody>{rows}</tbody></table></section>
+<section class="card"><h2>{len(units)} unități cu tarife verificate</h2>
+<p class="note">Lista cuprinde unitățile din Anexa 1 a răspunsului ANP pentru care tarifele sunt confirmate. Nu sunt incluse deocamdată Centrul de Detenție Craiova-Pelendava (tarif neconfirmat) și Școala din Târgu Ocna. Le adăugăm când avem tarifele oficiale.</p>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Lei/minut cu TVA"><table><caption>Lei/minut cu TVA. Sursă: {SURSA_TARIFE}. La unitățile cu mai mulți operatori este afișat operatorul folosit în calcul.</caption>
+<thead><tr><th scope="col">Unitate</th><th scope="col">Județ</th><th scope="col">Fix</th><th scope="col">Mobil</th></tr></thead><tbody>{rows}</tbody></table></div></section>
 {faq_html}
 {CTA}
 </main>
@@ -346,7 +349,7 @@ def legal(path, title, desc, h1, content):
     crumb_html, crumb_s = crumbs([('/', 'Acasă'), (None, h1)])
     body = head(title, desc, path, [ORG, crumb_s]) + f'''<main>
 {crumb_html}
-<div class="hero"><h1>{h1}</h1><p>Ultima actualizare: {date.today().strftime('%d.%m.%Y')}</p></div>
+<div class="hero"><h1>{h1}</h1><p>Ultima actualizare: {LEGAL_DATA}</p></div>
 <section class="card legal">{content}</section>
 </main>
 {footer()}</body>
@@ -389,9 +392,21 @@ def legal_pages():
 <li>executarea contractului (art. 6 alin. 1 lit. b GDPR): activare, rutarea apelurilor, notificări, suport;</li>
 <li>obligații legale (art. 6 alin. 1 lit. c): evidențe contabile, obligațiile furnizorilor de comunicații electronice, răspunsuri către autorități;</li>
 <li>interes legitim (art. 6 alin. 1 lit. f): securitatea serviciului, prevenirea fraudei, îmbunătățirea funcționării.</li></ul>
-<h2>Cât timp</h2><p>Datele contractuale se păstrează pe durata contractului și apoi cât cer legislația contabilă și cea a comunicațiilor electronice. Datele de trafic se păstrează pe durata impusă de lege pentru furnizori și pentru soluționarea reclamațiilor; după eliberarea numărului, istoricul nu mai este afișat noului client.</p>
-<h2>Cui transmitem</h2><p>Furnizorului de numere și de terminare a apelurilor, furnizorului de server, serviciului de notificări Google Firebase (Google Ireland), contabilului și autorităților, doar când legea o cere. Nu vindem datele și nu le folosim pentru reclamă.</p>
-<h2>Transferuri în afara UE</h2><p>Notificările prin Firebase pot implica transferuri către Google LLC, pe baza clauzelor contractuale standard și a cadrului UE–SUA privind confidențialitatea datelor.</p>
+<h2>Cât timp</h2><ul>
+<li><strong>Date de contract și plăți</strong>: pe durata contractului, apoi documentele contabile cât cere legea contabilității (în prezent 5 ani pentru majoritatea documentelor).</li>
+<li><strong>Date de trafic (istoricul apelurilor)</strong>: pe durata contractului și cel mult 12 luni după încetarea lui, pentru reclamații, dovada serviciului și raportările către ANCOM. Apoi se șterg sau se anonimizează.</li>
+<li><strong>Jurnale tehnice ale aplicației</strong>: cel mult 90 de zile.</li>
+<li><strong>Cereri de retragere, reclamații și mesaje de suport</strong>: cât durează soluționarea și cel mult 3 ani după, pentru apărarea în caz de litigiu.</li></ul>
+<p>După eliberarea numărului, istoricul tău nu mai este afișat noului client.</p>
+<h2>Cui transmitem</h2><ul>
+<li><strong>Furnizorul numerelor și al rutării apelurilor</strong> (Voxbee), care primește datele de trafic necesare pentru a livra apelurile;</li>
+<li><strong>furnizorul serverului</strong> pe care rulează centrala ZdupCall, în Uniunea Europeană;</li>
+<li><strong>Google Firebase Cloud Messaging</strong> (Google Ireland), pentru notificările de apel;</li>
+<li><strong>WhatsApp</strong> (Meta), când ne scrii pe WhatsApp, inclusiv cererile de retragere trimise așa;</li>
+<li><strong>GitHub Pages</strong> (GitHub, Inc.), care găzduiește site-ul și poate păstra adresa IP în jurnalele tehnice;</li>
+<li>contabilul și autoritățile, doar când legea o cere.</li></ul>
+<p>Furnizorii prelucrează datele în numele nostru sau ca operatori independenți pentru serviciile lor. Nu vindem datele și nu le folosim pentru reclamă.</p>
+<h2>Transferuri în afara UE</h2><p>Firebase, WhatsApp și GitHub pot transfera date în SUA. Transferurile se bazează pe cadrul UE–SUA privind confidențialitatea datelor (Data Privacy Framework), la care aceste companii au aderat, și pe clauzele contractuale standard ale Comisiei Europene. Ne poți cere informații despre aceste garanții la {c}.</p>
 <h2>Drepturile tale</h2><p>Ai dreptul de acces, rectificare, ștergere (în limitele legii), restricționare, portabilitate și opoziție, precum și dreptul de a-ți retrage consimțământul acolo unde prelucrarea se bazează pe el. Scrie-ne la {c}. Ai dreptul să depui plângere la Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal (<a href="https://www.dataprotection.ro/" rel="noopener">dataprotection.ro</a>).</p>
 <h2>Site-ul</h2><p>Site-ul zdupcall.ro nu folosește cookie-uri de urmărire, reclamă sau analiză și nu încarcă resurse de la terți (fonturile sunt găzduite local). Detalii: <a href="/cookies/">Politica de cookie-uri</a>.</p>'''))
     out.append(legal('/cookies/', 'Politica de cookie-uri | ZdupCall', 'zdupcall.ro nu folosește cookie-uri de urmărire, reclamă sau analiză. Află ce se stochează în browser și de ce nu ai nevoie de un banner de consimțământ.', 'Politica de cookie-uri', f'''
@@ -403,26 +418,22 @@ def legal_pages():
     out.append(legal('/retragere/', 'Dreptul de retragere și formular | ZdupCall', 'Cum te retragi din contractul ZdupCall în 14 zile: pașii, formularul de retragere și cum primești confirmarea.', 'Dreptul de retragere', f'''
 <p>Dacă ai încheiat contractul ZdupCall la distanță (online, telefonic sau pe WhatsApp), ai dreptul să te retragi în <strong>14 zile</strong> de la încheierea contractului, fără să explici motivul (OUG nr. 34/2014).</p>
 <h2>Cum te retragi</h2><ol>
-<li>Completează formularul de mai jos și apasă „Trimite cererea de retragere”. Se deschide WhatsApp cu mesajul gata completat; trimite-l.</li>
-<li>Îți confirmăm primirea pe același canal, cu data și ora înregistrării.</li>
+<li>Trimite-ne cererea: pe WhatsApp (formularul de mai jos), pe e-mail sau prin poștă. Poți folosi și modelul de la finalul paginii.</li>
+<li>Îți confirmăm în scris primirea cererii, pe același canal (WhatsApp sau e-mail), cu data și ora la care am primit-o.</li>
 <li>Îți returnăm banii în cel mult 14 zile de la primirea cererii, prin transfer bancar în contul indicat de tine sau, dacă ai plătit în numerar, în numerar ori prin transfer, cum preferi.</li></ol>
 <h2>Pornirea imediată a serviciului</h2><p>Numărul și aplicația se activează imediat, la cererea ta expresă. La activare îți cerem confirmarea scrisă (pe WhatsApp sau pe contract) că vrei pornirea imediată și că știi că, dacă te retragi în cele 14 zile, plătești contravaloarea zilelor deja folosite, proporțional cu prețul variantei alese. Restul sumei îți este returnat.</p>
 <p>După expirarea celor 14 zile nu se mai returnează sume plătite.</p>
-<form class="retragere" id="retragere" action="{F['whatsapp_link'][0]}" method="get" target="_blank">
-<label for="r-nume">Nume și prenume</label><input id="r-nume" name="nume" required autocomplete="name">
-<label for="r-tel">Telefon de contact</label><input id="r-tel" name="telefon" required inputmode="tel" autocomplete="tel">
-<label for="r-numar">Numărul ZdupCall (021…)</label><input id="r-numar" name="numar" inputmode="tel">
-<label for="r-data">Data încheierii contractului</label><input id="r-data" name="data" type="date">
-<input type="hidden" name="text" id="r-text">
-<button class="button" type="submit">Trimite cererea de retragere</button>
+<form class="retragere" id="retragere" action="{F['whatsapp_link'][0]}" method="get">
+<label for="r-text">Cererea de retragere (completează datele tale în text)</label>
+<textarea id="r-text" name="text" rows="8" required>Cerere de retragere din contractul ZdupCall (art. 9 din OUG nr. 34/2014).
+Nume și prenume: 
+Telefon de contact: 
+Numărul ZdupCall (021...): 
+Data încheierii contractului: </textarea>
+<button class="button" type="submit">Trimite cererea pe WhatsApp</button>
+<p class="note">Butonul deschide WhatsApp cu textul de mai sus; apasă „Trimite” în WhatsApp. Nu salvăm nimic pe site.</p>
 </form>
-<script>
-document.getElementById('retragere').addEventListener('submit', function () {{
-  var f = this, t = 'Cerere de retragere din contractul ZdupCall (art. 9 OUG 34/2014).\\nNume: ' + f.nume.value + '\\nTelefon: ' + f.telefon.value + '\\nNumar ZdupCall: ' + f.numar.value + '\\nData contractului: ' + f.data.value + '\\nTrimisa la: ' + new Date().toLocaleString('ro-RO');
-  document.getElementById('r-text').value = t;
-  ['nume','telefon','numar','data'].forEach(function (n) {{ f[n].removeAttribute('name'); }});
-}});
-</script>
+<p>Poți trimite aceeași cerere și pe e-mail: <a href="mailto:{F['email']}?subject=Cerere%20de%20retragere%20ZdupCall">{F['email']}</a>, sau prin poștă la adresa: {e(F['sediu'])}.</p>
 <h2>Model de formular (pe hârtie sau e-mail)</h2>
 <p>Către {furn}: Vă informez prin prezenta cu privire la retragerea mea din contractul de prestare a serviciului ZdupCall, încheiat la data de ………, numărul ZdupCall ………. Nume: ………. Telefon: ………. Data: ………. Semnătura (doar pe hârtie).</p>
 <p>Ne poți trimite cererea și direct la {c}.</p>'''))
@@ -457,16 +468,16 @@ def vs_page():
         ('Preț', f'{F["pret_prepaid"]} lei/lună fără contract sau de la {F["pret_an_pe_luna"]} lei/lună cu contract pe 12 luni, totul inclus', 'Abonament lunar pe număr, afișat în USD cu taxe incluse'),
         ('Apeluri primite', 'Incluse', 'Gratuite pentru numerele virtuale, potrivit Zadarma'),
         ('Activare', 'Te ajutăm noi, pe WhatsApp, în limba română; primești cod QR', 'Cont online, adresă în zona numărului, verificare a datelor, configurare SIP/PBX făcută de tine'),
-        ('Aplicație', 'ZdupCall, făcută pentru un singur lucru: să sune sigur apelul de la penitenciar, și pe silențios', 'Aplicații Zadarma pentru iOS, Android, macOS și Windows, cu multe funcții de business'),
-        ('Dacă pică internetul', 'Apelul ține persoana în așteptare și se reconectează singur', 'Depinde de configurarea ta (redirecționare, PBX)'),
-        ('Mai multe apeluri deodată', 'Apel în așteptare și conferință cu cei de acasă', '2 canale de intrare pe număr, potrivit Zadarma'),
+        ('Aplicație', 'ZdupCall, făcută pentru apelurile de la penitenciar; poate suna și pe silențios, cu acces la „Nu deranja”', 'Aplicații Zadarma pentru iOS, Android, macOS și Windows, cu multe funcții de business'),
+        ('Dacă pică internetul', 'Aplicația încearcă reconectarea apelului; o conferință în curs se închide', 'Depinde de configurarea ta (redirecționare, PBX)'),
+        ('Mai multe apeluri deodată', 'Apel în așteptare și conferință, în versiunea aplicației din 30 noiembrie 2026', '2 canale de intrare pe număr, potrivit Zadarma'),
         ('Suport', 'Om real, pe WhatsApp, care cunoaște regulile apelurilor din penitenciar', 'Suportul general al Zadarma, pentru clienți business'),
     ]
     tbl = ''.join(f'<tr><th scope="row">{e(a)}</th><td>{e(b)}</td><td>{e(c)}</td></tr>' for a, b, c in rows)
     faq_html, faq_s = faq_block([
         ('Pot folosi Zadarma pentru apelurile din penitenciar?', 'Tehnic, da: orice număr fix românesc poate primi apeluri. Diferența este că la Zadarma configurezi totul singur, iar aplicația nu este gândită pentru apelurile din penitenciar (reconectare, sunat pe silențios, ajutor la trecerea numărului pe listă).'),
         ('Care este mai ieftin?', 'Numărul Zadarma poate costa mai puțin pe lună, dar trebuie să-l configurezi și să-l întreții singur. ZdupCall costă de la ' + F['pret_an_pe_luna'] + ' lei/lună (contract anual) sau ' + F['pret_prepaid'] + ' lei/lună fără contract, cu tot cu activare, aplicație și suport. Economia mare vine oricum din tariful penitenciarului către fix, nu din abonament.'),
-        ('Prețurile Zadarma sunt actuale?', f'Le-am preluat de pe zadarma.com la {date.today().strftime("%d.%m.%Y")}. Verifică prețul curent pe site-ul lor înainte să decizi.'),
+        ('Prețurile Zadarma sunt actuale?', f'Le-am preluat de pe zadarma.com la {ZADARMA_VERIFICAT}. Verifică prețul curent pe site-ul lor înainte să decizi.'),
     ])
     body = head('ZdupCall vs Zadarma: ce număr fix alegi pentru apelurile din penitenciar',
                 'Comparație ZdupCall și Zadarma pentru familiile care primesc apeluri din penitenciar: preț, activare, aplicație, reconectare, suport în limba română.',
@@ -474,11 +485,11 @@ def vs_page():
 {crumb_html}
 <div class="hero"><h1>ZdupCall vs Zadarma</h1><p>Ambele îți dau un număr fix românesc. Zadarma este un furnizor internațional de numere virtuale pentru firme; ZdupCall este făcut special pentru familiile care primesc apeluri din penitenciar. Iată diferențele, cinstit.</p></div>
 <section class="card"><h2>Comparație</h2>
-<table><caption>Informații Zadarma preluate de pe zadarma.com la {date.today().strftime('%d.%m.%Y')}; pot fi modificate de furnizor.</caption>
-<thead><tr><th scope="col"></th><th scope="col">ZdupCall</th><th scope="col">Zadarma</th></tr></thead><tbody>{tbl}</tbody></table></section>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Informații Zadarma preluate de pe zadarma"><table><caption>Informații Zadarma preluate de pe zadarma.com la {ZADARMA_VERIFICAT}; pot fi modificate de furnizor.</caption>
+<thead><tr><th scope="col">Criteriu</th><th scope="col">ZdupCall</th><th scope="col">Zadarma</th></tr></thead><tbody>{tbl}</tbody></table></div></section>
 <section class="card"><h2>Când e mai bună fiecare variantă</h2>
 <ul><li><strong>Alege Zadarma</strong> dacă te pricepi la telefonie VoIP, vrei un număr pentru firmă, PBX sau mai multe linii, și nu ai nevoie de ajutor la configurare.</li>
-<li><strong>Alege ZdupCall</strong> dacă vrei să nu ratezi niciun apel de la persoana dragă, fără configurări, cu cineva care îți răspunde pe WhatsApp în română.</li></ul>
+<li><strong>Alege ZdupCall</strong> dacă vrei un serviciu gata configurat pentru apelurile de la persoana dragă, cu cineva care îți răspunde pe WhatsApp în română.</li></ul>
 <p>Oricare ai alege, economia vine din diferența de tarif a penitenciarului: vezi <a href="/telefonia-in-penitenciare/">tarifele pe fiecare unitate</a>.</p></section>
 {faq_html}
 {CTA}
@@ -492,11 +503,11 @@ def vs_page():
 
 def legal_strip():
     return f"""<!-- legal:start -->
-<div class="legal-strip" style="max-width:1160px;margin:0 auto;padding:0 24px 40px;font-size:14px;color:#4E5F56">
+<aside class="legal-strip" aria-label="Informații legale" style="max-width:1160px;margin:0 auto;padding:0 24px 40px;font-size:14px;color:#4E5F56">
 <p><a href="/termeni-si-conditii/">Termeni și condiții</a> · <a href="/confidentialitate/">Confidențialitate</a> · <a href="/cookies/">Cookie-uri</a> · <a href="/retragere/">Dreptul de retragere</a> · <a href="/recenzii/">Recenzii</a> · <a href="/zdupcall-vs-zadarma/">ZdupCall vs Zadarma</a> · <a href="/ghid-instalare/">Ghid de instalare</a></p>
-<p style="display:flex;align-items:center;gap:16px;flex-wrap:wrap"><a href="https://reclamatiisal.anpc.ro/" rel="nofollow noopener" target="_blank"><img src="/assets/img/anpc-sal.png" width="201" height="50" alt="ANPC — Soluționarea alternativă a litigiilor (SAL)"></a> <a href="https://anpc.ro/" rel="nofollow noopener" target="_blank">ANPC</a></p>
+<p style="display:flex;align-items:center;gap:16px;flex-wrap:wrap"><a href="https://reclamatiisal.anpc.ro/" rel="nofollow noopener" target="_blank"><img src="/assets/img/anpc-sal.png" width="250" height="50" style="object-fit:contain;object-position:left center;max-width:100%" alt="ANPC — Soluționarea alternativă a litigiilor (SAL)"></a> <a href="https://anpc.ro/" rel="nofollow noopener" target="_blank">ANPC</a></p>
 <p>Furnizor: {e(F['denumire'])} · CUI {e(F['cui'])} · {e(F['registru'])} · {e(F['sediu'])} · E-mail: <a href="mailto:{F['email']}">{F['email']}</a>. ZdupCall nu este afiliat Administrației Naționale a Penitenciarelor (ANP) sau vreunei unități penitenciare.</p>
-</div>
+</aside>
 <!-- legal:end -->"""
 
 
@@ -520,9 +531,9 @@ SITE_CSS = '''/* elemente comune pentru paginile generate */
 .button.ghost{background:#fff;color:#0f6b3e;border:2px solid #0f6b3e;margin-left:.5rem}
 .cta{background:#0b3d26;color:#f4efe2;border:0}.cta h2{color:#f2b544}.cta a.button{background:#f2b544;color:#2a1a02}.cta a.button.ghost{background:transparent;color:#f4efe2;border-color:#f4efe2}
 .unit-list.small a{font-weight:700}.unit-list span{display:block;font-weight:500;font-size:.9rem;color:#40584b}
-.legal h2{font-size:1.35rem;margin-top:1.5rem}.retragere{display:grid;gap:.4rem;max-width:30rem;margin:1rem 0}.retragere input{padding:.6rem;border:1px solid #c9c9bd;border-radius:.6rem;font:inherit}
-.anpc{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}.anpc img{width:201px;height:50px}
-table{display:block;overflow-x:auto}td,thead th{white-space:nowrap}
+.legal h2{font-size:1.35rem;margin-top:1.5rem}.retragere button{font:inherit;font-weight:800;cursor:pointer}.retragere{display:grid;gap:.4rem;max-width:30rem;margin:1rem 0}.retragere textarea,.retragere input{padding:.6rem;border:1px solid #c9c9bd;border-radius:.6rem;font:inherit}
+.anpc{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}.anpc img{width:250px;height:50px;max-width:100%;object-fit:contain;object-position:left center}
+.table-wrap{overflow-x:auto;max-width:100%}.table-wrap:focus-visible{outline:3px solid #0f6b3e;outline-offset:2px}td,thead th{white-space:nowrap}
 '''
 
 
@@ -533,10 +544,20 @@ def write_static(paths):
     for p in allp:
         if p not in seen and os.path.exists(os.path.join(ROOT, p.strip('/'), 'index.html') if p != '/' else os.path.join(ROOT, 'index.html')):
             seen.append(p)
+    import hashlib
+    lm_path = os.path.join(ROOT, 'tools/lastmod.json')
+    lm = json.load(open(lm_path)) if os.path.exists(lm_path) else {}
+    def lastmod(p):
+        f = os.path.join(ROOT, p.strip('/'), 'index.html') if p != '/' else os.path.join(ROOT, 'index.html')
+        h = hashlib.sha256(open(f, 'rb').read()).hexdigest()[:16]
+        if lm.get(p, {}).get('hash') != h:
+            lm[p] = {'hash': h, 'data': AZI}
+        return lm[p]['data']
     pri = {'/': '1.0', '/telefonia-in-penitenciare/': '0.9', '/descarca/': '0.8', '/zdupcall-vs-zadarma/': '0.8'}
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
-        f'  <url><loc>{SITE}{p}</loc><lastmod>{AZI}</lastmod><priority>{pri.get(p, "0.5" if p in ("/termeni-si-conditii/", "/confidentialitate/", "/cookies/", "/retragere/") else "0.7")}</priority></url>\n' for p in seen) + '</urlset>\n'
+        f'  <url><loc>{SITE}{p}</loc><lastmod>{lastmod(p)}</lastmod><priority>{pri.get(p, "0.5" if p in ("/termeni-si-conditii/", "/confidentialitate/", "/cookies/", "/retragere/") else "0.7")}</priority></url>\n' for p in seen) + '</urlset>\n'
     open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8').write(sm)
+    json.dump(lm, open(lm_path, 'w'), indent=1, sort_keys=True)
     bots = ['Googlebot', 'Bingbot', 'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-User', 'Claude-SearchBot', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot', 'Applebot-Extended', 'DuckDuckBot', 'YandexBot', 'CCBot']
     rb = '# zdupcall.ro — motoarele de cautare si asistentii AI sunt bineveniti\n' + ''.join(f'User-agent: {b}\nAllow: /\n\n' for b in bots) + 'User-agent: *\nAllow: /\n\n' + f'Sitemap: {SITE}/sitemap.xml\n'
     open(os.path.join(ROOT, 'robots.txt'), 'w', encoding='utf-8').write(rb)
@@ -547,7 +568,7 @@ def write_static(paths):
 
 ## Pagini principale
 - [Acasă]({SITE}/): ce este ZdupCall, prețuri, calculator de economii, întrebări frecvente
-- [Tarife pe penitenciare]({SITE}/telefonia-in-penitenciare/): tariful pe minut către fix și mobil pentru toate cele {len(units)} unități ANP
+- [Tarife pe penitenciare]({SITE}/telefonia-in-penitenciare/): tariful pe minut către fix și mobil pentru {len(units)} unități ANP cu tarife verificate
 - [Ghid de instalare]({SITE}/ghid-instalare/): instalarea aplicației Android, activarea cu cod QR, setări
 - [Descarcă aplicația]({SITE}/descarca/)
 - [ZdupCall vs Zadarma]({SITE}/zdupcall-vs-zadarma/): comparație cu un serviciu general de numere virtuale

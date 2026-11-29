@@ -4,7 +4,7 @@
 
 ## Pagini principale
 - [Acasă](https://zdupcall.ro/): ce este ZdupCall, prețuri, calculator de economii, întrebări frecvente
-- [Tarife pe penitenciare](https://zdupcall.ro/telefonia-in-penitenciare/): tariful pe minut către fix și mobil pentru toate cele 42 unități ANP
+- [Tarife pe penitenciare](https://zdupcall.ro/telefonia-in-penitenciare/): tariful pe minut către fix și mobil pentru 42 unități ANP cu tarife verificate
 - [Ghid de instalare](https://zdupcall.ro/ghid-instalare/): instalarea aplicației Android, activarea cu cod QR, setări
 - [Descarcă aplicația](https://zdupcall.ro/descarca/)
 - [ZdupCall vs Zadarma](https://zdupcall.ro/zdupcall-vs-zadarma/): comparație cu un serviciu general de numere virtuale

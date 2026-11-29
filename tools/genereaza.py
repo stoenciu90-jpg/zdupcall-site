@@ -369,7 +369,7 @@ def legal_pages():
 <h2>1. Cine suntem</h2><p>Serviciul ZdupCall („Serviciul”) este furnizat de {furn} („Furnizorul”). Contact: {c}.</p>
 <h2>2. Ce este Serviciul</h2><p>ZdupCall îți pune la dispoziție un număr de telefon fix (021) și aplicația ZdupCall, prin care primești pe telefonul mobil apelurile făcute către acest număr, inclusiv apelurile persoanelor private de libertate efectuate prin operatorii din unitățile penitenciare. ZdupCall primește apeluri; nu permite apeluri de ieșire.</p>
 <p>ZdupCall nu este afiliat Administrației Naționale a Penitenciarelor (ANP) sau vreunei unități. Aprobarea numărului, durata și programul convorbirilor, precum și tarifele plătite de persoana privată de libertate țin exclusiv de unitate și de operatorul acesteia.</p>
-<h2>3. Prețuri și plată</h2><p>Abonament lunar: {F['pret_luna']} lei/lună. Abonament anual: {F['pret_an']} lei/an. Prețurile includ toate taxele aplicabile. Plata se face în avans, pentru perioada aleasă, prin modalitățile comunicate la activare. Serviciul este activ până la data până la care a fost plătit.</p>
+<h2>3. Prețuri și plată</h2><p>Abonament lunar: {F['pret_luna']} lei/lună. Abonament anual: {F['pret_an']} lei/an. Prețurile includ toate taxele aplicabile. Plata se face în avans, pentru perioada aleasă, prin transfer bancar sau în numerar, cu document de plată. Vom adăuga și alte modalități de plată, care vor fi afișate pe această pagină. Serviciul este activ până la data până la care a fost plătit.</p>
 <h2>4. Activare</h2><p>După confirmarea plății, primești numărul fix și un cod QR de activare pentru aplicație. Activarea poate necesita reinstalarea aplicației și scanarea unui cod nou la actualizările majore; te ajutăm pe WhatsApp.</p>
 <h2>5. Durată și încetare</h2><p>Nu există perioadă minimă contractuală. Poți renunța oricând; abonamentul nu se prelungește automat fără plata ta. La încetare, numărul poate fi atribuit altui client după o perioadă de eliberare, iar istoricul tău nu va fi vizibil noului client.</p>
 <h2>6. Dreptul de retragere</h2><p>Dacă ai încheiat contractul la distanță, ai dreptul să te retragi în 14 zile, fără motiv. Detalii și formular: <a href="/retragere/">Dreptul de retragere</a>.</p>
@@ -405,7 +405,7 @@ def legal_pages():
 <h2>Cum te retragi</h2><ol>
 <li>Completează formularul de mai jos și apasă „Trimite cererea de retragere”. Se deschide WhatsApp cu mesajul gata completat; trimite-l.</li>
 <li>Îți confirmăm primirea pe același canal, cu data și ora înregistrării.</li>
-<li>Îți returnăm banii în cel mult 14 zile de la primirea cererii, prin aceeași modalitate de plată. Dacă ai cerut expres ca serviciul să înceapă în perioada de retragere, se poate reține contravaloarea zilelor deja furnizate.</li></ol>
+<li>Îți returnăm banii în cel mult 14 zile de la primirea cererii, prin transfer bancar în contul indicat de tine sau, dacă ai plătit în numerar, în numerar ori prin transfer, cum preferi. Dacă ai cerut expres ca serviciul să înceapă în perioada de retragere, se poate reține contravaloarea zilelor deja furnizate.</li></ol>
 <form class="retragere" id="retragere" action="{F['whatsapp_link'][0]}" method="get" target="_blank">
 <label for="r-nume">Nume și prenume</label><input id="r-nume" name="nume" required autocomplete="name">
 <label for="r-tel">Telefon de contact</label><input id="r-tel" name="telefon" required inputmode="tel" autocomplete="tel">

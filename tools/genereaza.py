@@ -175,7 +175,7 @@ def faq_block(qas):
 
 
 CTA = f'''<section class="card cta"><h2>Primești apelurile pe mobil, pe un număr fix</h2>
-<p>Familia primește un număr fix 021, pe care persoana dragă îl poate apela din penitenciar la tariful pentru fix. Apelurile sună în aplicația ZdupCall de pe telefonul tău, oriunde ai internet. Soneria merge și pe silențios dacă îi dai aplicației acces la „Nu deranja”.</p>
+<p>Familia primește un număr fix 021, pe care persoana dragă îl poate apela din penitenciar la tariful pentru fix. Apelurile sună în aplicația ZdupCall de pe telefonul tău, oriunde ai internet, în România sau în străinătate. Soneria merge și pe silențios dacă îi dai aplicației acces la „Nu deranja”.</p>
 <p>Cu contract pe 12 luni: <strong>{F['pret_luna']} lei/lună</strong> sau <strong>{F['pret_an']} lei/an</strong> ({F['pret_an_pe_luna']} lei/lună). Fără contract: <strong>{F['pret_prepaid']} lei/lună</strong>, prepaid, renunți oricând.</p>
 <p><a class="button" href="/descarca/">Descarcă aplicația</a> <a class="button ghost" href="{F['whatsapp_link'][0]}">Scrie-ne pe WhatsApp</a></p>
 </section>'''
@@ -485,6 +485,7 @@ def vs_page():
         ('Apeluri primite', 'Incluse', 'Gratuite pentru numerele virtuale, potrivit Zadarma'),
         ('Activare', 'Te ajutăm noi, pe WhatsApp, în limba română; primești cod QR', 'Cont online, adresă în zona numărului, verificare a datelor, configurare SIP/PBX făcută de tine'),
         ('Aplicație', 'ZdupCall, făcută pentru apelurile de la penitenciar; poate suna și pe silențios, cu acces la „Nu deranja”', 'Aplicații Zadarma pentru iOS, Android, macOS și Windows, cu multe funcții de business'),
+        ('Din străinătate', 'Da, apelurile sună în aplicație oriunde în lume, prin internet', 'Da, prin aplicație sau redirecționare, cu configurarea făcută de tine'),
         ('Dacă pică internetul', 'Aplicația încearcă reconectarea apelului; o conferință în curs se închide', 'Depinde de configurarea ta (redirecționare, PBX)'),
         ('Mai multe apeluri deodată', 'Apel în așteptare și conferință, în versiunea aplicației din 30 noiembrie 2026', '2 canale de intrare pe număr, potrivit Zadarma'),
         ('Suport', 'Om real, pe WhatsApp, care cunoaște regulile apelurilor din penitenciar', 'Suportul general al Zadarma, pentru clienți business'),
@@ -599,7 +600,7 @@ def write_static(paths):
     units = sorted(T['penitenciare'], key=lambda u: NUME[u['id']])
     llms = f'''# ZdupCall
 
-> ZdupCall oferă familiilor persoanelor private de libertate din România un număr de telefon fix (021) pe care primesc, pe telefonul mobil, apelurile din penitenciar. Apelurile către fix costă mult mai puțin decât cele către mobil (tarife ANP 2026). Aplicația sună și pe silențios și reconectează automat apelurile. Abonament: {F['pret_prepaid']} lei/lună fără contract (prepaid), sau cu contract pe 12 luni {F['pret_luna']} lei/lună ori {F['pret_an']} lei/an. Furnizor: {F['denumire']}, CUI {F['cui']}. ZdupCall nu este afiliat ANP.
+> ZdupCall oferă familiilor persoanelor private de libertate din România un număr de telefon fix (021) pe care primesc, pe telefonul mobil, apelurile din penitenciar. Apelurile către fix costă mult mai puțin decât cele către mobil (tarife ANP 2026). Apelurile se primesc în aplicație oriunde în lume, prin internet. Abonament: {F['pret_prepaid']} lei/lună fără contract (prepaid), sau cu contract pe 12 luni {F['pret_luna']} lei/lună ori {F['pret_an']} lei/an. Furnizor: {F['denumire']}, CUI {F['cui']}. ZdupCall nu este afiliat ANP.
 
 ## Pagini principale
 - [Acasă]({SITE}/): ce este ZdupCall, prețuri, calculator de economii, întrebări frecvente

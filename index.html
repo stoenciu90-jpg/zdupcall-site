@@ -78,10 +78,16 @@
       "provider": {
         "@id": "https://zdupcall.ro/#org"
       },
-      "areaServed": {
-        "@type": "Country",
-        "name": "România"
-      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "România"
+        },
+        {
+          "@type": "Place",
+          "name": "Oriunde în lume, prin internet"
+        }
+      ],
       "description": "Cel drag te sună pe un număr fix 021, la tarif de fix. Tu răspunzi din aplicația ZdupCall, oriunde ai fi.",
       "offers": [
         {
@@ -263,6 +269,14 @@
         },
         {
           "@type": "Question",
+          "name": "Merge dacă sunt plecat în străinătate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Da, merge de oriunde din lume. Numărul rămâne fix de București (021), iar persoana dragă te sună la tariful pentru fix din România. Tu primești apelul în aplicație, oriunde ai internet (Wi-Fi sau date mobile), fără costuri de roaming pentru apel. Ai nevoie doar de un telefon Android și de internet."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Pe ce telefoane merge?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -340,6 +354,7 @@ body{padding-bottom:78px}
 
 
 
+
 <!-- menu:start --><nav class="zmenu" aria-label="Meniu principal"><ul class="zm-inline"><li><a href="/#preturi">Prețuri</a></li><li><a href="/telefonia-in-penitenciare/">Tarife pe penitenciare</a></li><li><a href="/descarca/">Descarcă aplicația</a></li></ul><button class="zmenu-btn" type="button" aria-expanded="false" aria-controls="zmenu-list" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Meniu</button><ul id="zmenu-list"><li><a href="/#cum">Cum funcționează</a></li><li><a href="/#preturi">Prețuri</a></li><li><a href="/telefonia-in-penitenciare/">Tarife pe penitenciare</a></li><li><a href="/recenzii/">Recenzii</a></li><li><a href="/ghid-instalare/">Ghid de instalare</a></li><li><a href="/zdupcall-vs-zadarma/">ZdupCall vs Zadarma</a></li><li><a href="/#intrebari">Întrebări</a></li><li><a href="/descarca/" class="zmenu-dl">Descarcă aplicația</a></li><li><a class="zmenu-wa" href="https://wa.me/40774020797">Vreau numărul meu (WhatsApp)</a></li></ul></nav><!-- menu:end -->
 <a class="hdr-btn" href="https://wa.me/40774020797" style="text-decoration: none; background: #0F6B3E; color: #FFFFFF; padding: 12px 20px; border-radius: 999px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Vreau numărul meu</a>
 </nav>
@@ -350,7 +365,7 @@ body{padding-bottom:78px}
 <div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
 <span style="align-self: flex-start; background: #FBE7BE; color: #6B4205; font-weight: 700; font-size: 14px; padding: 8px 14px; border-radius: 999px">De la 35 lei la 8 lei pe convorbire</span>
 <h1 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: clamp(38px, 5.2vw, 64px); line-height: 1.04; letter-spacing: -0.02em; color: #0B3D26">Număr fix pe mobil pentru persoanele dragi private de libertate</h1>
-<p style="margin: 0; font-size: 20px; line-height: 1.55; color: #3F5248; max-width: 560px">Cel drag te sună pe un număr fix 021, la tarif de fix. Tu răspunzi din aplicație, oriunde ai fi: acasă, la munca sau pe drum.</p>
+<p style="margin: 0; font-size: 20px; line-height: 1.55; color: #3F5248; max-width: 560px">Cel drag te sună pe un număr fix 021, la tarif de fix. Tu răspunzi din aplicație, oriunde ai fi: acasă, la muncă, pe drum sau în străinătate.</p>
 <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 20px">
 <span style="font-family: 'Fraunces', Georgia, serif; font-size: 44px; font-weight: 700; color: #0B3D26"><span style="font-family: 'Manrope', sans-serif; font-size: 18px; font-weight: 600; color: #3F5248">de la </span>41,67 lei<span style="font-family: 'Manrope', sans-serif; font-size: 18px; font-weight: 600; color: #3F5248"> / lună</span></span>
 <span style="font-size: 18px; font-weight: 600; color: #3F5248">cu plata anuală de 499,99 lei · <a href="#preturi">vezi toate ofertele</a></span>
@@ -469,6 +484,10 @@ Scrie-ne pe WhatsApp</a>
 <div style="display: flex; gap: 16px; align-items: flex-start; padding: 8px 0">
 <span style="flex: 0 0 48px; height: 48px; border-radius: 14px; background: #DDEFE3; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0F6B3E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></span>
 <div style="display: flex; flex-direction: column; gap: 4px"><h3 style="margin: 0; font-size: 19px; color: #0B3D26">Răspunzi și de la munca</h3><p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3F5248">Nu mai trebuie să stai acasă lângă telefonul fix. Apelul vine pe mobil.</p></div>
+</div>
+<div style="display: flex; gap: 16px; align-items: flex-start; padding: 8px 0">
+<span style="flex: 0 0 48px; height: 48px; border-radius: 14px; background: #DDEFE3; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0F6B3E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></span>
+<div style="display: flex; flex-direction: column; gap: 4px"><h3 style="margin: 0; font-size: 19px; color: #0B3D26">Merge de oriunde din lume</h3><p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3F5248">Lucrezi în Italia, Germania sau Anglia? Apelul de pe numărul tău fix 021 sună în aplicație oriunde ai internet, fără costuri de roaming pentru apel.</p></div>
 </div>
 <div style="display: flex; gap: 16px; align-items: flex-start; padding: 8px 0">
 <span style="flex: 0 0 48px; height: 48px; border-radius: 14px; background: #DDEFE3; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0F6B3E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M9 12l2 2 4-4"></path></svg></span>
@@ -601,6 +620,10 @@ Scrie-ne pe WhatsApp</a>
 <details style="background: #FFFFFF; border-radius: 20px; padding: 20px 24px">
 <summary style="font-size: 18px; font-weight: 700; color: #0B3D26; min-height: 28px">Ce fac dacă aplicația nu sună?</summary>
 <p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #3F5248">Verifică întâi că ai internet și că aplicației îi sunt permise notificările și funcționarea fără restricții de baterie (vezi <a href="/ghid-instalare/#permisiuni">ghidul de instalare</a>). Dacă tot nu sună, scrie-ne pe WhatsApp și verificăm împreună.</p>
+</details>
+<details style="background: #FFFFFF; border-radius: 20px; padding: 20px 24px">
+<summary style="font-size: 18px; font-weight: 700; color: #0B3D26; min-height: 28px">Merge dacă sunt plecat în străinătate?</summary>
+<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #3F5248">Da, merge de oriunde din lume. Numărul rămâne fix de București (021), iar persoana dragă te sună la tariful pentru fix din România. Tu primești apelul în aplicație, oriunde ai internet (Wi-Fi sau date mobile), fără costuri de roaming pentru apel. Ai nevoie doar de un telefon Android și de internet.</p>
 </details>
 <details style="background: #FFFFFF; border-radius: 20px; padding: 20px 24px">
 <summary style="font-size: 18px; font-weight: 700; color: #0B3D26; min-height: 28px">Pe ce telefoane merge?</summary>

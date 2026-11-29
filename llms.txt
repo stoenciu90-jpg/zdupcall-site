@@ -1,6 +1,6 @@
 # ZdupCall
 
-> ZdupCall oferă familiilor persoanelor private de libertate din România un număr de telefon fix (021) pe care primesc, pe telefonul mobil, apelurile din penitenciar. Apelurile către fix costă mult mai puțin decât cele către mobil (tarife ANP 2026). Apelurile se primesc în aplicație oriunde în lume, prin internet. Abonament: 59,99 lei/lună fără contract (prepaid), sau cu contract pe 12 luni 49,99 lei/lună ori 499,99 lei/an. Furnizor: MARIN I. ROBERT-LUCIAN I.I., CUI 27006293. ZdupCall nu este afiliat ANP.
+> ZdupCall oferă familiilor persoanelor private de libertate din România un număr de telefon fix (021 sau 031) pe care primesc, pe telefonul mobil, apelurile din penitenciar. Apelurile către fix costă mult mai puțin decât cele către mobil (tarife ANP 2026). Apelurile se primesc în aplicație oriunde în lume, prin internet. Abonament: 59,99 lei/lună fără contract (prepaid), sau cu contract pe 12 luni 49,99 lei/lună ori 499,99 lei/an. Furnizor: MARIN I. ROBERT-LUCIAN I.I., CUI 27006293. ZdupCall nu este afiliat ANP.
 
 ## Pagini principale
 - [Acasă](https://zdupcall.ro/): ce este ZdupCall, prețuri, calculator de economii, întrebări frecvente
@@ -8,8 +8,20 @@
 - [Ghid de instalare](https://zdupcall.ro/ghid-instalare/): instalarea aplicației Android, activarea cu cod QR, setări
 - [Descarcă aplicația](https://zdupcall.ro/descarca/)
 - [ZdupCall vs Zadarma](https://zdupcall.ro/zdupcall-vs-zadarma/): comparație cu un serviciu general de numere virtuale
+- [Ghiduri pentru familii](https://zdupcall.ro/ghiduri/): telefon, tarife, vizite, pachet, comunicare online, apeluri din străinătate
 - [Recenzii](https://zdupcall.ro/recenzii/)
 - [Termeni](https://zdupcall.ro/termeni-si-conditii/), [Confidențialitate](https://zdupcall.ro/confidentialitate/), [Retragere](https://zdupcall.ro/retragere/)
+
+## Ghiduri
+- [Cum vorbești la telefon cu un deținut](https://zdupcall.ro/ghiduri/cum-vorbesti-la-telefon-cu-un-detinut/)
+- [Cum pui un număr pe lista de apeluri](https://zdupcall.ro/ghiduri/lista-numerelor-de-telefon-penitenciar/)
+- [Cât costă o convorbire din penitenciar](https://zdupcall.ro/ghiduri/cat-costa-o-convorbire-din-penitenciar/)
+- [Paytel și BVFON: tarife pe unități](https://zdupcall.ro/ghiduri/paytel-bvfon-telefonie-penitenciare/)
+- [Pachetul la penitenciar: ce ai voie](https://zdupcall.ro/ghiduri/pachet-penitenciar-ce-ai-voie/)
+- [Vizita și comunicarea online](https://zdupcall.ro/ghiduri/vizita-si-comunicare-online-penitenciar/)
+- [Cum afli în ce penitenciar este cineva](https://zdupcall.ro/ghiduri/in-ce-penitenciar-este-o-persoana/)
+- [Apeluri din penitenciar când ești în străinătate](https://zdupcall.ro/ghiduri/apeluri-penitenciar-din-strainatate/)
+- [Număr fix 021 sau 031 pe mobil](https://zdupcall.ro/ghiduri/numar-fix-pe-mobil/)
 
 ## Tarife și contact pe unități
 - [Centrul Educativ Buziaș](https://zdupcall.ro/centrul-educativ-buzias/): fix 0,19 lei/min, mobil 0,58 lei/min

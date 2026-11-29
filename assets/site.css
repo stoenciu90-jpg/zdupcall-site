@@ -1,4 +1,5 @@
 /* elemente comune pentru paginile generate */
+header.zhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .crumbs{font-size:.9rem;color:#40584b;margin-bottom:.5rem}.crumbs a{color:#40584b}
 .note{font-size:.92rem;color:#40584b}
 .contact{display:grid;grid-template-columns:max-content 1fr;gap:.35rem 1rem;margin:0}.contact dt{font-weight:800;color:#0b3d26}.contact dd{margin:0}

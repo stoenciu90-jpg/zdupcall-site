@@ -82,14 +82,30 @@ def tels(s):
 NAV = [('/', 'Acasă'), ('/telefonia-in-penitenciare/', 'Tarife pe penitenciare'), ('/ghid-instalare/', 'Ghid de instalare'),
        ('/recenzii/', 'Recenzii'), ('/descarca/', 'Descarcă aplicația')]
 
+MENU_LINKS = [('/', 'Acasă'), ('/#cum', 'Cum funcționează'), ('/#preturi', 'Prețuri'), ('/telefonia-in-penitenciare/', 'Tarife pe penitenciare'),
+              ('/recenzii/', 'Recenzii'), ('/ghid-instalare/', 'Ghid de instalare'), ('/zdupcall-vs-zadarma/', 'ZdupCall vs Zadarma'),
+              ('/#intrebari', 'Întrebări'), ('/descarca/', 'Descarcă aplicația')]
+
+
+def menu(current=None, skip_home=False):
+    items = ''.join(
+        f'<li><a href="{h}"' + (' aria-current="page"' if h == current else '') + (' class="zmenu-dl"' if h == '/descarca/' else '') + f'>{t}</a></li>'
+        for h, t in MENU_LINKS if not (skip_home and h == '/'))
+    keys = [('/#preturi', 'Prețuri'), ('/telefonia-in-penitenciare/', 'Tarife pe penitenciare'), ('/descarca/', 'Descarcă aplicația')]
+    inline = '<ul class="zm-inline">' + ''.join(f'<li><a href="{h}">{t}</a></li>' for h, t in keys) + '</ul>'
+    return ('<!-- menu:start --><nav class="zmenu" aria-label="Meniu principal">' + inline + '<button class="zmenu-btn" type="button" aria-expanded="false" aria-controls="zmenu-list" hidden>'
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Meniu</button>'
+            f'<ul id="zmenu-list">{items}' + (f'<li><a class="zmenu-wa" href="{F["whatsapp_link"][0]}">Vreau numărul meu (WhatsApp)</a></li>' if skip_home else '') + '</ul></nav><!-- menu:end -->')
+
+
 
 def head(title, desc, path, schema=None, extra_css=(), extra_js=(), og_type='website', robots='index, follow'):
     url = SITE + path
     ld = ''
     if schema:
         ld = '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@graph': schema}, ensure_ascii=False) + '</script>\n'
-    css = ''.join(f'<link rel="stylesheet" href="{c}">\n' for c in ('/assets/fonts.css', '/assets/ghiduri.css', '/assets/site.css', *extra_css))
-    js = ''.join(f'<script src="{j}" defer></script>\n' for j in extra_js)
+    css = ''.join(f'<link rel="stylesheet" href="{c}">\n' for c in ('/assets/fonts.css', '/assets/ghiduri.css', '/assets/site.css', '/assets/menu.css', *extra_css))
+    js = ''.join(f'<script src="{j}" defer></script>\n' for j in ('/assets/menu.js', *extra_js))
     return f'''<!doctype html>
 <html lang="ro">
 <head>
@@ -114,7 +130,7 @@ def head(title, desc, path, schema=None, extra_css=(), extra_js=(), og_type='web
 <meta name="theme-color" content="#0B3D26">
 {css}{js}{ld}</head>
 <body>
-<header><a href="/">ZdupCall</a><nav aria-label="Navigare">{''.join(f'<a href="{h}">{t}</a>' for h, t in NAV)}</nav></header>
+<header class="zhead"><a href="/">ZdupCall</a>{menu(path)}</header>
 '''
 
 
@@ -520,10 +536,19 @@ def patch_manual():
         s = gf.sub('<link rel="stylesheet" href="/assets/fonts.css">', s)
         s = re.sub(r'\n?<!-- legal:start -->.*?<!-- legal:end -->', '', s, flags=re.S)
         s = s.replace('</body>', legal_strip() + '\n</body>', 1)
+        s = re.sub(r'<!-- menu:start -->.*?<!-- menu:end -->', '', s, flags=re.S)
+        if '/assets/menu.css' not in s:
+            s = s.replace('</head>', '<link rel="stylesheet" href="/assets/menu.css">\n<script src="/assets/menu.js"></script>\n</head>', 1)
+        if f == 'index.html':
+            s = s.replace('<a class="hdr-btn"', menu('/', skip_home=True) + '\n<a class="hdr-btn"', 1)
+        else:
+            cur = '/' + f.split('/')[0] + '/'
+            s = re.sub(r'(<header[^>]*>.*?</a>)\s*(<nav aria-label="Navigare">.*?</nav>)?\s*</header>', lambda m: m.group(1) + menu(cur) + '</header>', s, count=1, flags=re.S)
         open(fp, 'w', encoding='utf-8').write(s)
 
 
 SITE_CSS = '''/* elemente comune pentru paginile generate */
+header.zhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .crumbs{font-size:.9rem;color:#40584b;margin-bottom:.5rem}.crumbs a{color:#40584b}
 .note{font-size:.92rem;color:#40584b}
 .contact{display:grid;grid-template-columns:max-content 1fr;gap:.35rem 1rem;margin:0}.contact dt{font-weight:800;color:#0b3d26}.contact dd{margin:0}

@@ -1,0 +1,216 @@
+{
+ "sursa": "anp.gov.ro, linkuri din meniul fiecarei unitati",
+ "verificat": "2026-11-29",
+ "unitati": {
+  "centrul-de-detentie-braila-tichilesti": {
+   "vizita": "https://anp.gov.ro/centrul-de-detentie-braila-tichilesti/acces-penitenciar/programare-vizita/",
+   "permis": "https://anp.gov.ro/centrul-de-detentie-braila-tichilesti/acces-penitenciar/ce-ai-voie-sa-introduci/",
+   "interzis": "https://anp.gov.ro/centrul-de-detentie-braila-tichilesti/acces-penitenciar/ce-nu-ai-voie-sa-introduci/"
+  },
+  "centrul-de-detentie-craiova": {
+   "vizita": "",
+   "permis": "https://anp.gov.ro/centrul-de-detentie-craiova/ro/acces-penitenciar/ce-ai-voie-sa-introduci/",
+   "interzis": "https://anp.gov.ro/centrul-de-detentie-craiova/ro/acces-penitenciar/ce-nu-ai-voie-sa-introduci/"
+  },
+  "centrul-educativ-buzias": {
+   "vizita": "https://anp.gov.ro/centrul-educativ-buzias/ro/acces-penitenciar/programare-vizita/",
+   "permis": "https://anp.gov.ro/centrul-educativ-buzias/ro/acces-penitenciar/ce-ai-voie-sa-introduci/",
+   "interzis": "https://anp.gov.ro/centrul-educativ-buzias/ro/acces-penitenciar/ce-nu-ai-voie-sa-introduci/"
+  },
+  "centrul-educativ-targu-ocna": {
+   "vizita": "",
+   "permis": "",
+   "interzis": ""
+  },
+  "penitenciarul-aiud": {
+   "vizita": "https://anp.gov.ro/penitenciarul-aiud/ro/acces-vizita/",
+   "permis": "https://anp.gov.ro/penitenciarul-aiud/ro/acces-vizita/ce-ai-voie-sa-introduci/",
+   "interzis": "https://anp.gov.ro/penitenciarul-aiud/ro/acces-vizita/ce-nu-ai-voie-sa-introduci/"
+  },
+  "penitenciarul-bacau": {
+   "vizita": "https://anp.gov.ro/penitenciarul-bacau/ro/acces-penitenciar/programare-vizita/",
+   "permis": "https://anp.gov.ro/penitenciarul-bacau/ro/acces-penitenciar/ce-ai-voie-sa-introduci/",
+   "interzis": "https://anp.gov.ro/penitenciarul-bacau/ro/acces-penitenciar/ce-nu-ai-voie-sa-introduci/"
+  },
+  "penitenciarul-bistrita": {
+   "vizita": "https://anp.gov.ro/penitenciarul-bistrita/ro/acces-penitenciar-programari-vizite/",
+   "permis": "https://anp.gov.ro/penitenciarul-bistrita/ro/acces-penitenciar-programari-vizite/ce-ai-voie-sa-introduci/",
+   "interzis": "https://anp.gov.ro/penitenciarul-bistrita/ro/acces-penitenciar-programari-vizite/ce-nu-ai-voie-sa-introduci/"
+  },
+  "penitenciarul-botosani": {
+   "vizita": "https://anp.gov.ro/penitenciarul-botosani/ro/acces-penitenciar/reguli-pentru-persoanele-vizitatoare/",
+   "permis": "https://anp.gov.ro/penitenciarul-botosani/ro/acces-penitenciar/ce-ai-voie-sa-introduci/",
+   "interzis": "https://anp.gov.ro/penitenciarul-botosani/ro/acces-penitenciar/ce-nu-ai-voie-sa-introduci/"
+  },
+  "penitenciarul-bucuresti-rahova": {
+   "vizita": "https://anp.gov.ro/penitenciarul-bucuresti-rahova/ro/programare-vizita/",
+   "permis": "https://anp.gov.ro/penitenciarul-bucuresti-rahova/ro/programare-vizita/ce-ai-voie-sa-introduci/",
+   "interzis": "https://anp.gov.ro/penitenciarul-bucuresti-rahova/ro/programare-vizita/ce-nu-ai-voie-sa-introduci/"
+  },
+  "penitenciarul-codlea": {
+   "vizita": "https://anp.gov.ro/penitenciarul-codlea/ro/programare-vizita/",
+   "permis": "",
+   "interzis": "https://anp.gov.ro/penitenciarul-codlea/ro/programare-vizita/ce-nu-ai-voie-sa-introduci/"
+  },
+  "penitenciarul-craiova": {
+   "vizita": "https://anp.gov.ro/penitenciarul-craiova/ro/acasa/acces-penitenciar/programare-vizita/",
+   "permis": "https://anp.gov.ro/penitenciarul-craiova/ro/acasa/acces-penitenciar/ce-ai-voie-sa-introduci/",
+   "interzis": "https://anp.gov.ro/penitenciarul-craiova/ro/acasa/acces-penitenciar/ce-nu-ai-voie-sa-introduci/"
+  },
+  "penitenciarul-deva": {
+   "vizita": "https://anp.gov.ro/penitenciarul-deva/ro/acces-penitenciar/programare-vizita/",
+   "permis": "https://anp.gov.ro/penitenciarul-deva/ro/acces-penitenciar/ce-ai-voie-sa-introduci/",
+   "interzis": "https://anp.gov.ro/penitenciarul-deva/ro/acces-penitenciar/ce-nu-ai-voie-sa-introduci/"
+  },
+  "penitenciarul-drobeta-turnu-severin": {
+   "vizita": "https://anp.gov.ro/penitenciarul-drobeta-turnu-severin/ro/acces-penitenciar/programare-vizita/",
+   "permis": "https://anp.gov.ro/penitenciarul-drobeta-turnu-severin/ro/acces-penitenciar/ce-ai-voie-sa-introduci/",
+   "interzis": "https://anp.gov.ro/penitenciarul-drobeta-turnu-severin/ro/acces-penitenciar/ce-nu-ai-voie-sa-introduci/"
+  },
+  "penitenciarul-braila": {
+   "vizita": "https://anp.gov.ro/penitenciarul-braila/ro/acces-in-penitenciar/programare-vizita/",
+   "permis": "https://anp.gov.ro/penitenciarul-braila/ro/acces-in-penitenciar/ce-ai-voie-sa-introduci/",
+   "interzis": "https://anp.gov.ro/penitenciarul-braila/ro/acces-in-penitenciar/ce-nu-ai-voie-sa-introduci/"
+  },
+  "penitenciarul-bucuresti-jilava": {
+   "vizita": "https://anp.gov.ro/penitenciarul-bucuresti-jilava/ro/acces-penitenciar/programare-vizita/",
+   "permis": "https://anp.gov.ro/penitenciarul-bucuresti-jilava/ro/acces-penitenciar/ce-ai-voie-sa-introduci/",
+   "interzis": ""
+  },
+  "penitenciarul-focsani": {
+   "vizita": "https://anp.gov.ro/penitenciarul-focsani/ro/alte-informatii/acces-penitenciar/programare-vizita/",
+   "permis": "https://anp.gov.ro/penitenciarul-focsani/ro/alte-informatii/acces-penitenciar/ce-ai-voie-sa-introduci/",
+   "interzis": "https://anp.gov.ro/penitenciarul-focsani/ro/alte-informatii/acces-penitenciar/ce-nu-ai-voie-sa-introduci/"
+  },
+  "penitenciarul-galati": {
+   "vizita": "https://anp.gov.ro/penitenciarul-galati/ro/acces-penitenciar/programare-vizita/",
+   "permis": "https://anp.gov.ro/penitenciarul-galati/ro/acces-penitenciar/ce-ai-voie-sa-introduci/",
+   "interzis": "https://anp.gov.ro/penitenciarul-galati/ro/acces-penitenciar/ce-nu-ai-voie-sa-introduci/"
+  },
+  "penitenciarul-gaesti": {
+   "vizita": "https://anp.gov.ro/penitenciarul-gaesti/ro/acces-penitenciar/programare-vizita/",
+   "permis": "https://anp.gov.ro/penitenciarul-gaesti/ro/acces-penitenciar/ce-ai-voie-sa-introduci/",
+   "interzis": "https://anp.gov.ro/penitenciarul-gaesti/ro/acces-penitenciar/ce-nu-ai-voie-sa-introduci/"
+  },
+  "penitenciarul-gherla": {
+   "vizita": "https://anp.gov.ro/penitenciarul-gherla/ro/ghidul-vizitatorului/",
+   "permis": "",
+   "interzis": "https://anp.gov.ro/penitenciarul-gherla/ro/ghidul-vizitatorului/ce-nu-ai-voie-sa-introduci/"
+  },
+  "penitenciarul-giurgiu": {
+   "vizita": "https://anp.gov.ro/penitenciarul-giurgiu/ro/programare-vizita/",
+   "permis": "https://anp.gov.ro/penitenciarul-giurgiu/ro/programare-vizita/ce-ai-voie-sa-introduci/",
+   "interzis": "https://anp.gov.ro/penitenciarul-giurgiu/ro/programare-vizita/ce-nu-ai-voie-sa-introduci/"
+  },
+  "penitenciarul-mioveni": {
+   "vizita": "https://anp.gov.ro/penitenciarul-mioveni/ro/acces-penitenciar/programare-vizita/",
+   "permis": "https://anp.gov.ro/penitenciarul-mioveni/ro/acces-penitenciar/ce-ai-voie-sa-introduci/",
+   "interzis": "https://anp.gov.ro/penitenciarul-mioveni/ro/acces-penitenciar/ce-nu-ai-voie-sa-introduci/"
+  },
+  "penitenciarul-oradea": {
+   "vizita": "https://anp.gov.ro/penitenciarul-oradea/ro/3-3-programare-vizita/",
+   "permis": "https://anp.gov.ro/penitenciarul-oradea/ro/3-3-programare-vizita/ce-ai-voie-sa-introduci/",
+   "interzis": "https://anp.gov.ro/penitenciarul-oradea/ro/3-3-programare-vizita/ce-nu-ai-voie-sa-introduci/"
+  },
+  "penitenciarul-ploiesti": {
+   "vizita": "https://anp.gov.ro/penitenciarul-ploiesti/ro/acces-penitenciar/programare-vizita/",
+   "permis": "https://anp.gov.ro/penitenciarul-ploiesti/ro/acces-penitenciar/ce-ai-voie-sa-introduci/",
+   "interzis": "https://anp.gov.ro/penitenciarul-ploiesti/ro/acces-penitenciar/ce-nu-ai-voie-sa-introduci/"
+  },
+  "penitenciarul-satu-mare": {
+   "vizita": "https://anp.gov.ro/penitenciarul-satu-mare/ro/acces-penitenciar/programare-vizita/",
+   "permis": "https://anp.gov.ro/penitenciarul-satu-mare/ro/acces-penitenciar/ce-ai-voie-sa-introduci/",
+   "interzis": "https://anp.gov.ro/penitenciarul-satu-mare/ro/acces-penitenciar/ce-nu-ai-voie-sa-introduci/"
+  },
+  "penitenciarul-slobozia": {
+   "vizita": "https://anp.gov.ro/penitenciarul-slobozia/ro/acces-penitenciar/programare-vizita/",
+   "permis": "https://anp.gov.ro/penitenciarul-slobozia/ro/acces-penitenciar/ce-ai-voie-sa-introduci/",
+   "interzis": "https://anp.gov.ro/penitenciarul-slobozia/ro/acces-penitenciar/ce-nu-ai-voie-sa-introduci/"
+  },
+  "penitenciarul-spital-bucuresti-jilava": {
+   "vizita": "https://anp.gov.ro/penitenciarul-spital-bucuresti-jilava/ro/acces-penitenciar/programare-vizita/",
+   "permis": "https://anp.gov.ro/penitenciarul-spital-bucuresti-jilava/ro/acces-penitenciar/ce-ai-voie-sa-introduci/",
+   "interzis": "https://anp.gov.ro/penitenciarul-spital-bucuresti-jilava/ro/acces-penitenciar/ce-nu-ai-voie-sa-introduci/"
+  },
+  "penitenciarul-spital-bucuresti-rahova": {
+   "vizita": "https://anp.gov.ro/penitenciarul-spital-bucuresti-rahova/ro/programare-la-vizita/",
+   "permis": "",
+   "interzis": ""
+  },
+  "penitenciarul-spital-mioveni": {
+   "vizita": "https://anp.gov.ro/penitenciarul-spital-mioveni/ro/contact/acces-penitenciar/programare-vizita/",
+   "permis": "https://anp.gov.ro/penitenciarul-spital-mioveni/ro/contact/acces-penitenciar/ce-ai-voie-sa-introduci/",
+   "interzis": "https://anp.gov.ro/penitenciarul-spital-mioveni/ro/contact/acces-penitenciar/ce-nu-ai-voie-sa-introduci/"
+  },
+  "penitenciarul-spital-constanta-poarta-alba": {
+   "vizita": "https://anp.gov.ro/penitenciarul-spital-constanta-poarta-alba/ro/contact/acces-penitenciar/programare-vizita/",
+   "permis": "https://anp.gov.ro/penitenciarul-spital-constanta-poarta-alba/ro/contact/acces-penitenciar/ce-ai-voie-sa-introduci/",
+   "interzis": "https://anp.gov.ro/penitenciarul-spital-constanta-poarta-alba/ro/contact/acces-penitenciar/ce-nu-ai-voie-sa-introduci/"
+  },
+  "penitenciarul-spital-targu-ocna": {
+   "vizita": "https://anp.gov.ro/penitenciarul-spital-targu-ocna/ro/contact/acces-penitenciar/programare-vizita/",
+   "permis": "",
+   "interzis": ""
+  },
+  "penitenciarul-de-femei-ploiesti-targsorul-nou": {
+   "vizita": "https://anp.gov.ro/penitenciarul-de-femei-ploiesti-targsorul-nou/ro/acces-penitenciar/programare-vizita/",
+   "permis": "https://anp.gov.ro/penitenciarul-de-femei-ploiesti-targsorul-nou/ro/acces-penitenciar/ce-ai-voie-sa-introduci/",
+   "interzis": "https://anp.gov.ro/penitenciarul-de-femei-ploiesti-targsorul-nou/ro/acces-penitenciar/ce-nu-ai-voie-sa-introduci/"
+  },
+  "penitenciarul-targu-jiu": {
+   "vizita": "https://anp.gov.ro/penitenciarul-targu-jiu/ro/acces-penitenciar/programare-vizita/",
+   "permis": "https://anp.gov.ro/penitenciarul-targu-jiu/ro/acces-penitenciar/ce-ai-voie-sa-introduci/",
+   "interzis": "https://anp.gov.ro/penitenciarul-targu-jiu/ro/acces-penitenciar/ce-nu-ai-voie-sa-introduci/"
+  },
+  "penitenciarul-targu-mures": {
+   "vizita": "https://anp.gov.ro/penitenciarul-targu-mures/ro/acces-penitenciar/program-vizita/",
+   "permis": "",
+   "interzis": ""
+  },
+  "penitenciarul-timisoara": {
+   "vizita": "https://anp.gov.ro/penitenciarul-timisoara/ro/acces-penitenciar/programare-vizita/",
+   "permis": "https://anp.gov.ro/penitenciarul-timisoara/ro/acces-penitenciar/ce-ai-voie-sa-introduci/",
+   "interzis": "https://anp.gov.ro/penitenciarul-timisoara/ro/acces-penitenciar/ce-nu-ai-voie-sa-introduci/"
+  },
+  "penitenciarul-tulcea": {
+   "vizita": "",
+   "permis": "",
+   "interzis": ""
+  },
+  "penitenciarul-vaslui": {
+   "vizita": "",
+   "permis": "",
+   "interzis": ""
+  },
+  "penitenciarul-miercurea-ciuc": {
+   "vizita": "https://anp.gov.ro/penitenciarul-miercurea-ciuc/ro/acces-penitenciar/programare-vizita/",
+   "permis": "https://anp.gov.ro/penitenciarul-miercurea-ciuc/ro/acces-penitenciar/ce-ai-voie-sa-introduci/",
+   "interzis": "https://anp.gov.ro/penitenciarul-miercurea-ciuc/ro/acces-penitenciar/ce-nu-ai-voie-sa-introduci/"
+  },
+  "penitenciarul-margineni": {
+   "vizita": "https://anp.gov.ro/penitenciarul-margineni/ro/acces-penitenciar/ghidul-vizitatorului/",
+   "permis": "https://anp.gov.ro/penitenciarul-margineni/ro/acces-penitenciar/ce-ai-voie-sa-introduci/",
+   "interzis": "https://anp.gov.ro/penitenciarul-margineni/ro/acces-penitenciar/ce-nu-ai-voie-sa-introduci/"
+  },
+  "penitenciarul-iasi": {
+   "vizita": "https://anp.gov.ro/penitenciarul-iasi/ro/acces-penitenciar/programare-vizita/",
+   "permis": "https://anp.gov.ro/penitenciarul-iasi/ro/acces-penitenciar/ce-ai-voie-sa-introduci/",
+   "interzis": "https://anp.gov.ro/penitenciarul-iasi/ro/acces-penitenciar/ce-nu-ai-voie-sa-introduci/"
+  },
+  "penitenciarul-baia-mare": {
+   "vizita": "https://anp.gov.ro/penitenciarul-baia-mare/ro/contact/acces-penitenciar/programare-vizita/",
+   "permis": "",
+   "interzis": ""
+  },
+  "penitenciarul-constanta-poarta-alba": {
+   "vizita": "https://anp.gov.ro/penitenciarul-constanta-poarta-alba/ro/acces-penitenciar/programare-vizita/",
+   "permis": "https://anp.gov.ro/penitenciarul-constanta-poarta-alba/ro/acces-penitenciar/ce-ai-voie-sa-introduci/",
+   "interzis": "https://anp.gov.ro/penitenciarul-constanta-poarta-alba/ro/acces-penitenciar/ce-nu-ai-voie-sa-introduci/"
+  },
+  "penitenciarul-spital-dej": {
+   "vizita": "https://anp.gov.ro/penitenciarul-spital-dej/ro/acces-penitenciar/programare-vizita/",
+   "permis": "https://anp.gov.ro/penitenciarul-spital-dej/ro/acces-penitenciar/ce-ai-voie-sa-introduci/",
+   "interzis": "https://anp.gov.ro/penitenciarul-spital-dej/ro/acces-penitenciar/ce-nu-ai-voie-sa-introduci/"
+  }
+ }
+}

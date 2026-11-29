@@ -1,0 +1,21 @@
+{
+  "_nota": "Datele furnizorului afisate pe tot site-ul. Din ianuarie 2027 se schimba firma: modifici aici si rulezi python3 tools/genereaza.py.",
+  "denumire": "MARIN I. ROBERT-LUCIAN I.I.",
+  "cui": "27006293",
+  "registru": "F13/791/2010",
+  "sediu": "Constanța, România",
+  "email": "iony_cta01@yahoo.com",
+  "whatsapp": [
+    "0774 020 797",
+    "0799 522 533"
+  ],
+  "whatsapp_link": [
+    "https://wa.me/40774020797",
+    "https://wa.me/40799522533"
+  ],
+  "pret_luna": "49,99",
+  "pret_an": "499,99",
+  "pret_an_pe_luna": "41,67",
+  "site": "https://zdupcall.ro",
+  "pret_prepaid": "59,99"
+}

@@ -40,7 +40,7 @@
     const mobile = monthlyMinutes * selection.calcul.mobil;
     const fixed = monthlyMinutes * selection.calcul.fix;
     const saved = mobile - fixed;
-    const remaining = saved - (plan.value === 'an' ? subscription.an / 12 : subscription.luna);
+    const remaining = saved - (plan.value === 'an' ? subscription.an / 12 : plan.value === 'prepaid' ? (subscription.prepaid || 59.99) : subscription.luna);
     [mobile, fixed, saved].forEach((value, index) => { results[index].textContent = format(value); });
     net.textContent = format(Math.round(remaining * 100) / 100 || 0);
     netNote.hidden = remaining >= 0;

@@ -1,0 +1,59 @@
+# ZdupCall
+
+> ZdupCall oferă familiilor persoanelor private de libertate din România un număr de telefon fix (021) pe care primesc, pe telefonul mobil, apelurile din penitenciar. Apelurile către fix costă mult mai puțin decât cele către mobil (tarife ANP 2026). Aplicația sună și pe silențios și reconectează automat apelurile. Abonament: 59,99 lei/lună fără contract (prepaid), sau cu contract pe 12 luni 49,99 lei/lună ori 499,99 lei/an. Furnizor: MARIN I. ROBERT-LUCIAN I.I., CUI 27006293. ZdupCall nu este afiliat ANP.
+
+## Pagini principale
+- [Acasă](https://zdupcall.ro/): ce este ZdupCall, prețuri, calculator de economii, întrebări frecvente
+- [Tarife pe penitenciare](https://zdupcall.ro/telefonia-in-penitenciare/): tariful pe minut către fix și mobil pentru 42 unități ANP cu tarife verificate
+- [Ghid de instalare](https://zdupcall.ro/ghid-instalare/): instalarea aplicației Android, activarea cu cod QR, setări
+- [Descarcă aplicația](https://zdupcall.ro/descarca/)
+- [ZdupCall vs Zadarma](https://zdupcall.ro/zdupcall-vs-zadarma/): comparație cu un serviciu general de numere virtuale
+- [Recenzii](https://zdupcall.ro/recenzii/)
+- [Termeni](https://zdupcall.ro/termeni-si-conditii/), [Confidențialitate](https://zdupcall.ro/confidentialitate/), [Retragere](https://zdupcall.ro/retragere/)
+
+## Tarife și contact pe unități
+- [Centrul Educativ Buziaș](https://zdupcall.ro/centrul-educativ-buzias/): fix 0,19 lei/min, mobil 0,58 lei/min
+- [Centrul Educativ Târgu Ocna](https://zdupcall.ro/centrul-educativ-targu-ocna/): fix 0,19 lei/min, mobil 0,49 lei/min
+- [Centrul de Detenție Brăila-Tichilești](https://zdupcall.ro/centrul-de-detentie-braila-tichilesti/): fix 0,19 lei/min, mobil 0,49 lei/min
+- [Centrul de Detenție Craiova](https://zdupcall.ro/centrul-de-detentie-craiova/): fix 0,25 lei/min, mobil 0,49 lei/min
+- [Penitenciarul Aiud](https://zdupcall.ro/penitenciar-aiud/): fix 0,08 lei/min, mobil 0,32 lei/min
+- [Penitenciarul Bacău](https://zdupcall.ro/penitenciar-bacau/): fix 0,32 lei/min, mobil 0,52 lei/min
+- [Penitenciarul Baia Mare](https://zdupcall.ro/penitenciar-baia-mare/): fix 0,28 lei/min, mobil 0,54 lei/min
+- [Penitenciarul Bistrița](https://zdupcall.ro/penitenciar-bistrita/): fix 0,22 lei/min, mobil 0,51 lei/min
+- [Penitenciarul Botoșani](https://zdupcall.ro/penitenciar-botosani/): fix 0,25 lei/min, mobil 0,49 lei/min
+- [Penitenciarul Brăila](https://zdupcall.ro/penitenciar-braila/): fix 0,07 lei/min, mobil 0,29 lei/min
+- [Penitenciarul București-Jilava](https://zdupcall.ro/penitenciar-jilava/): fix 0,19 lei/min, mobil 0,58 lei/min
+- [Penitenciarul București-Rahova](https://zdupcall.ro/penitenciar-rahova/): fix 0,19 lei/min, mobil 0,49 lei/min
+- [Penitenciarul Codlea](https://zdupcall.ro/penitenciar-codlea/): fix 0,19 lei/min, mobil 0,49 lei/min
+- [Penitenciarul Constanța-Poarta Albă](https://zdupcall.ro/penitenciar-poarta-alba/): fix 0,14 lei/min, mobil 0,38 lei/min
+- [Penitenciarul Craiova](https://zdupcall.ro/penitenciar-craiova/): fix 0,15 lei/min, mobil 0,30 lei/min
+- [Penitenciarul Deva](https://zdupcall.ro/penitenciar-deva/): fix 0,08 lei/min, mobil 0,33 lei/min
+- [Penitenciarul Drobeta-Turnu Severin](https://zdupcall.ro/penitenciar-drobeta-turnu-severin/): fix 0,17 lei/min, mobil 0,53 lei/min
+- [Penitenciarul Focșani](https://zdupcall.ro/penitenciar-focsani/): fix 0,25 lei/min, mobil 0,49 lei/min
+- [Penitenciarul Galați](https://zdupcall.ro/penitenciar-galati/): fix 0,19 lei/min, mobil 0,49 lei/min
+- [Penitenciarul Gherla](https://zdupcall.ro/penitenciar-gherla/): fix 0,18 lei/min, mobil 0,54 lei/min
+- [Penitenciarul Giurgiu](https://zdupcall.ro/penitenciar-giurgiu/): fix 0,15 lei/min, mobil 0,29 lei/min
+- [Penitenciarul Găești](https://zdupcall.ro/penitenciar-gaesti/): fix 0,34 lei/min, mobil 0,52 lei/min
+- [Penitenciarul Iași](https://zdupcall.ro/penitenciar-iasi/): fix 0,16 lei/min, mobil 0,45 lei/min
+- [Penitenciarul Miercurea Ciuc](https://zdupcall.ro/penitenciar-miercurea-ciuc/): fix 0,08 lei/min, mobil 0,35 lei/min
+- [Penitenciarul Mioveni](https://zdupcall.ro/penitenciar-mioveni/): fix 0,27 lei/min, mobil 0,55 lei/min
+- [Penitenciarul Mărgineni](https://zdupcall.ro/penitenciar-margineni/): fix 0,25 lei/min, mobil 0,49 lei/min
+- [Penitenciarul Oradea](https://zdupcall.ro/penitenciar-oradea/): fix 0,35 lei/min, mobil 0,57 lei/min
+- [Penitenciarul Ploiești](https://zdupcall.ro/penitenciar-ploiesti/): fix 0,25 lei/min, mobil 0,49 lei/min
+- [Penitenciarul Satu Mare](https://zdupcall.ro/penitenciar-satu-mare/): fix 0,35 lei/min, mobil 0,52 lei/min
+- [Penitenciarul Slobozia](https://zdupcall.ro/penitenciar-slobozia/): fix 0,25 lei/min, mobil 0,49 lei/min
+- [Penitenciarul Timișoara](https://zdupcall.ro/penitenciar-timisoara/): fix 0,32 lei/min, mobil 0,52 lei/min
+- [Penitenciarul Tulcea](https://zdupcall.ro/penitenciar-tulcea/): fix 0,19 lei/min, mobil 0,49 lei/min
+- [Penitenciarul Târgu Jiu](https://zdupcall.ro/penitenciar-targu-jiu/): fix 0,25 lei/min, mobil 0,49 lei/min
+- [Penitenciarul Târgu Mureș](https://zdupcall.ro/penitenciar-targu-mures/): fix 0,19 lei/min, mobil 0,58 lei/min
+- [Penitenciarul Vaslui](https://zdupcall.ro/penitenciar-vaslui/): fix 0,35 lei/min, mobil 0,58 lei/min
+- [Penitenciarul de Femei Ploiești-Târgșorul Nou](https://zdupcall.ro/penitenciar-de-femei-ploiesti-targsorul-nou/): fix 0,17 lei/min, mobil 0,49 lei/min
+- [Penitenciarul-Spital București-Jilava](https://zdupcall.ro/penitenciar-spital-bucuresti-jilava/): fix 0,33 lei/min, mobil 0,55 lei/min
+- [Penitenciarul-Spital București-Rahova](https://zdupcall.ro/penitenciar-spital-bucuresti-rahova/): fix 0,19 lei/min, mobil 0,49 lei/min
+- [Penitenciarul-Spital Constanța-Poarta Albă](https://zdupcall.ro/penitenciar-spital-constanta-poarta-alba/): fix 0,30 lei/min, mobil 0,58 lei/min
+- [Penitenciarul-Spital Dej](https://zdupcall.ro/penitenciar-spital-dej/): fix 0,35 lei/min, mobil 0,57 lei/min
+- [Penitenciarul-Spital Mioveni](https://zdupcall.ro/penitenciar-spital-mioveni/): fix 0,38 lei/min, mobil 0,58 lei/min
+- [Penitenciarul-Spital Târgu Ocna](https://zdupcall.ro/penitenciar-spital-targu-ocna/): fix 0,34 lei/min, mobil 0,54 lei/min
+
+## Sursa tarifelor
+ANP, răspunsul nr. 500322/SC/18.11.2026, Anexa 1. Datele de contact ale unităților provin de pe paginile oficiale anp.gov.ro (verificate 2026-11-29).

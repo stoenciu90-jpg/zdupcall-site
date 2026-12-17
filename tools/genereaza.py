@@ -545,7 +545,7 @@ def patch_manual():
         s = gf.sub('<link rel="stylesheet" href="/assets/fonts.css">', s)
         s = re.sub(r'\n?<!-- legal:start -->.*?<!-- legal:end -->', '', s, flags=re.S)
         s = s.replace('</body>', legal_strip() + '\n</body>', 1)
-        s = re.sub(r'<!-- menu:start -->.*?<!-- menu:end -->', '', s, flags=re.S)
+        s = re.sub(r'\n?<!-- menu:start -->.*?<!-- menu:end -->', '', s, flags=re.S)
         if '/assets/menu.css' not in s:
             s = s.replace('</head>', '<link rel="stylesheet" href="/assets/menu.css">\n<script src="/assets/menu.js"></script>\n</head>', 1)
         if f == 'index.html':

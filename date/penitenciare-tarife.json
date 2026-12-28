@@ -699,6 +699,23 @@
         "fix": 0.35,
         "mobil": 0.57
       }
+    },
+    {
+      "id": "arad",
+      "nume": "Penitenciarul Arad",
+      "operatori": [
+        {
+          "operator": "nespecificat",
+          "fix": 0.08,
+          "mobil": 0.61
+        }
+      ],
+      "calcul": {
+        "operator": "nespecificat",
+        "fix": 0.08,
+        "mobil": 0.61
+      },
+      "sursa": "tarif comunicat de o familie din Arad, 28.12.2026 (unitatea lipsește din Anexa 1 ANP)"
     }
   ]
 }

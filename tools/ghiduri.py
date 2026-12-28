@@ -28,7 +28,8 @@ GHIDURI = [
 
 def build(G):
     e, lei, F, T, NUME, slug = G.e, G.lei, G.F, G.T, G.NUME, G.slug
-    units = T['penitenciare']
+    units = [u for u in T['penitenciare'] if not u.get('sursa')]  # mediile doar din tarifele ANP
+    toate = T['penitenciare']
     fix = [u['calcul']['fix'] for u in units]
     mob = [u['calcul']['mobil'] for u in units]
     avg_f, avg_m = sum(fix) / len(fix), sum(mob) / len(mob)
@@ -50,7 +51,7 @@ def build(G):
 <div class="hero"><h1>{h1}</h1><p>{lead}</p><p class="note">Actualizat la 29.11.2026 · ZdupCall nu este afiliat ANP; pentru informații oficiale verifică mereu pe anp.gov.ro.</p></div>
 {body}
 {faq_html}
-<section class="card"><h2>Citește și</h2><ul>{rel}<li><a href="/telefonia-in-penitenciare/">Tarife și contacte pentru toate cele {len(units)} unități</a></li></ul></section>
+<section class="card"><h2>Citește și</h2><ul>{rel}<li><a href="/telefonia-in-penitenciare/">Tarife și contacte pentru toate cele {len(toate)} unități</a></li></ul></section>
 {G.CTA}
 </main>
 {G.footer()}</body>

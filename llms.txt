@@ -1,6 +1,6 @@
 # ZdupCall
 
-> ZdupCall este primul serviciu din România creat special pentru familiile persoanelor private de libertate: un număr fix 021 sau 031 pe care primești apelurile din penitenciar direct pe mobil. Serviciul oferă familiilor un număr de telefon fix (021 sau 031) pe care primesc, pe telefonul mobil, apelurile din penitenciar. Apelurile către fix costă mult mai puțin decât cele către mobil (tarife ANP 2026). Apelurile se primesc în aplicație oriunde în lume, prin internet. Abonament: 59,99 lei/lună fără contract (prepaid), sau cu contract pe 12 luni 49,99 lei/lună ori 499,99 lei/an. Furnizor: MARIN I. ROBERT-LUCIAN I.I., CUI 27006293. ZdupCall nu este afiliat ANP.
+> ZdupCall este primul serviciu din România creat special pentru familiile persoanelor private de libertate: un număr fix 021, 031 sau 0376 pe care primești apelurile din penitenciar direct pe mobil. Serviciul oferă familiilor un număr de telefon fix (021, 031 sau 0376) pe care primesc, pe telefonul mobil, apelurile din penitenciar. Apelurile către fix costă mult mai puțin decât cele către mobil (tarife ANP 2026). Apelurile se primesc în aplicație oriunde în lume, prin internet. Abonament: 59,99 lei/lună fără contract (prepaid), sau cu contract pe 12 luni 49,99 lei/lună ori 499,99 lei/an. Furnizor: MARIN I. ROBERT-LUCIAN I.I., CUI 27006293. ZdupCall nu este afiliat ANP.
 
 ## Pagini principale
 - [Acasă](https://zdupcall.ro/): ce este ZdupCall, prețuri, calculator de economii, întrebări frecvente
@@ -21,7 +21,7 @@
 - [Vizita și comunicarea online](https://zdupcall.ro/ghiduri/vizita-si-comunicare-online-penitenciar/)
 - [Cum afli în ce penitenciar este cineva](https://zdupcall.ro/ghiduri/in-ce-penitenciar-este-o-persoana/)
 - [Apeluri din penitenciar când ești în străinătate](https://zdupcall.ro/ghiduri/apeluri-penitenciar-din-strainatate/)
-- [Număr fix 021 sau 031 pe mobil](https://zdupcall.ro/ghiduri/numar-fix-pe-mobil/)
+- [Număr fix 021, 031 sau 0376 pe mobil](https://zdupcall.ro/ghiduri/numar-fix-pe-mobil/)
 
 ## Tarife și contact pe unități
 - [Centrul Educativ Buziaș](https://zdupcall.ro/centrul-educativ-buzias/): fix 0,19 lei/min, mobil 0,58 lei/min

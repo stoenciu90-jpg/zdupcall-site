@@ -22,7 +22,7 @@ GHIDURI = [
     ('vizita-si-comunicare-online-penitenciar', 'Vizita și comunicarea online'),
     ('in-ce-penitenciar-este-o-persoana', 'Cum afli în ce penitenciar este cineva'),
     ('apeluri-penitenciar-din-strainatate', 'Apeluri din penitenciar când ești în străinătate'),
-    ('numar-fix-pe-mobil', 'Număr fix 021 sau 031 pe mobil'),
+    ('numar-fix-pe-mobil', 'Număr fix 021, 031 sau 0376 pe mobil'),
 ]
 
 
@@ -73,11 +73,11 @@ def build(G):
 <section class="card"><h2>Cine plătește și cum ajung banii</h2>
 <p>Convorbirile se plătesc din banii deținutului. Familia îi poate trimite bani prin mandat poștal sau îi poate depune direct la sectorul de pachet și vizită ({HG}, art. 149). Unele unități primesc și transfer bancar în contul penitenciarului; de exemplu, Penitenciarul București-Rahova publică IBAN-ul și cere să treci la detalii numele, prenumele și CNP-ul sau data nașterii deținutului. Verifică pe pagina unității tale ce variante acceptă.</p></section>
 <section class="card"><h2>Cum plătește mai puțin</h2>
-<p>Un minut către un număr fix costă în medie {lei(avg_f)} lei, iar către mobil {lei(avg_m)} lei (media celor {len(units)} unități din {G.SURSA_TARIFE}). Cu același buget, persoana dragă vorbește de până la {str(round(max(rat), 1)).replace('.', ',')} ori mai mult dacă sună pe un număr fix. Cu ZdupCall primești un număr fix 021 sau 031, iar apelul sună în aplicația de pe mobilul tău. Vezi {G_('cat-costa-o-convorbire-din-penitenciar', 'calculul complet')}.</p></section>''',
+<p>Un minut către un număr fix costă în medie {lei(avg_f)} lei, iar către mobil {lei(avg_m)} lei (media celor {len(units)} unități din {G.SURSA_TARIFE}). Cu același buget, persoana dragă vorbește de până la {str(round(max(rat), 1)).replace('.', ',')} ori mai mult dacă sună pe un număr fix. Cu ZdupCall primești un număr fix 021, 031 sau 0376, iar apelul sună în aplicația de pe mobilul tău. Vezi {G_('cat-costa-o-convorbire-din-penitenciar', 'calculul complet')}.</p></section>''',
         [('Pot să sun eu un deținut?', 'Nu. Deținuții sună de la telefoanele din penitenciar; familia nu îi poate apela.'),
          ('Câte minute pe zi poate vorbi un deținut la telefon?', 'În regimurile deschis, semideschis și închis: 10 apeluri pe zi, cel mult 60 de minute în total. În regimul de maximă siguranță: 3 apeluri, cel mult 30 de minute în total (HG 157/2016, art. 133).'),
          ('Pe câte numere poate suna un deținut?', 'Pe numerele a cel mult 10 persoane din afara penitenciarului, aprobate de director pe baza cererii scrise a deținutului.'),
-         ('Poate suna un deținut în străinătate?', 'Da, regulamentul permite convorbiri cu persoane din țară și din străinătate. Cu un număr fix românesc 021 sau 031 de la ZdupCall, apelul e unul național, iar tu răspunzi din aplicație oriunde te afli.')],
+         ('Poate suna un deținut în străinătate?', 'Da, regulamentul permite convorbiri cu persoane din țară și din străinătate. Cu un număr fix românesc 021, 031 sau 0376 de la ZdupCall, apelul e unul național, iar tu răspunzi din aplicație oriunde te afli.')],
         ['lista-numerelor-de-telefon-penitenciar', 'cat-costa-o-convorbire-din-penitenciar', 'apeluri-penitenciar-din-strainatate']))
     # 2 ---------------------------------------------------------------
     out.append(guide('lista-numerelor-de-telefon-penitenciar',
@@ -93,11 +93,11 @@ def build(G):
 <section class="card"><h2>Bine de știut</h2><ul>
 <li>Lista este a deținutului: familia nu o poate modifica direct. Dacă schimbi numărul, anunță-l ca să facă o cerere nouă.</li>
 <li>Pe listă pot fi membri de familie și alte persoane, plus avocatul, notarul, executorul judecătoresc, mediatorul sau alte persoane cu atribuții oficiale.</li>
-<li>Numărul ZdupCall este un număr fix obișnuit de București (021 sau 031), deci se declară la fel ca orice telefon fix de acasă.</li></ul></section>''',
+<li>Numărul ZdupCall este un număr fix obișnuit (021, 031 sau 0376), deci se declară la fel ca orice telefon fix de acasă.</li></ul></section>''',
         [('Cine face lista de numere a deținutului?', 'Deținutul, printr-o cerere scrisă cu numele și numerele persoanelor, aprobată de directorul penitenciarului.'),
          ('Câte numere pot fi pe listă?', 'Numerele a cel mult 10 persoane din afara penitenciarului (HG 157/2016, art. 133).'),
          ('Pot schimba numărul de pe listă?', 'Da, dar schimbarea o cere tot deținutul, printr-o cerere nouă. Anunță-l când îți schimbi numărul.'),
-         ('Se acceptă un număr fix virtual pe listă?', 'Numărul ZdupCall este un număr fix geografic de București (021 sau 031), care se declară ca orice telefon fix. Aprobarea fiecărui număr ține de directorul unității.')],
+         ('Se acceptă un număr fix virtual pe listă?', 'Numărul ZdupCall este un număr fix (021, 031 sau 0376), care se declară ca orice telefon fix. Aprobarea fiecărui număr ține de directorul unității.')],
         ['cum-vorbesti-la-telefon-cu-un-detinut', 'numar-fix-pe-mobil', 'vizita-si-comunicare-online-penitenciar']))
     # 3 ---------------------------------------------------------------
     rows = ''.join(f'<tr><th scope="row">{m} min/zi</th><td>{lei(m * 30 * avg_m)} lei</td><td>{lei(m * 30 * avg_f)} lei</td><td>{lei(m * 30 * (avg_m - avg_f))} lei</td></tr>' for m in (10, 20, 30, 60))
@@ -122,7 +122,7 @@ def build(G):
         [('Cât costă un minut de la penitenciar către mobil?', f'Între {lei(min(mob))} și {lei(max(mob))} lei, în funcție de unitate; media este {lei(avg_m)} lei/minut.'),
          ('Cât costă un minut de la penitenciar către fix?', f'Între {lei(min(fix))} și {lei(max(fix))} lei; media este {lei(avg_f)} lei/minut.'),
          ('Cine plătește convorbirile?', 'Deținutul, din banii din contul lui de la penitenciar. Familia îi poate trimite bani prin mandat poștal sau îi poate depune la vizită.'),
-         ('Cum plătește mai puțin la telefon?', 'Sunând pe un număr fix în loc de mobil. Cu ZdupCall primești un număr fix 021 sau 031, iar apelul îl răspunzi pe mobil, din aplicație.')],
+         ('Cum plătește mai puțin la telefon?', 'Sunând pe un număr fix în loc de mobil. Cu ZdupCall primești un număr fix 021, 031 sau 0376, iar apelul îl răspunzi pe mobil, din aplicație.')],
         ['paytel-bvfon-telefonie-penitenciare', 'numar-fix-pe-mobil', 'cum-vorbesti-la-telefon-cu-un-detinut']))
     # 4 ---------------------------------------------------------------
     by = collections.defaultdict(list)
@@ -233,22 +233,22 @@ def build(G):
         f'''<section class="card"><h2>Varianta clasică: număr străin</h2>
 <p>Deținutul poate trece pe listă și persoane din străinătate ({HG}, art. 133). Apelul către un număr din altă țară se taxează însă ca apel internațional, iar banii din contul lui se termină repede.</p></section>
 <section class="card"><h2>Varianta mai ieftină: număr fix românesc în aplicație</h2><ol>
-<li>Primești de la ZdupCall un număr fix de București (021 sau 031).</li>
+<li>Primești de la ZdupCall un număr fix (021, 031 sau 0376).</li>
 <li>Persoana dragă îl trece pe lista ei, ca pe orice telefon fix din România, și te sună la tariful pentru fix din România.</li>
 <li>Tu răspunzi în aplicația ZdupCall, oriunde ai internet: Italia, Germania, Spania, Anglia, Irlanda, Olanda sau oriunde altundeva.</li></ol>
 <p>Apelul nu folosește rețeaua de telefonie, doar internetul, așa că nu plătești roaming pentru apel. Pe Wi-Fi nu consumi nici date mobile.</p></section>''',
         [('Poate un deținut să sune în Italia sau în Germania?', 'Da, regulamentul permite convorbiri cu persoane din țară și din străinătate, dar la tarif internațional.'),
-         ('Cum vorbesc mai ieftin cu persoana dragă dacă locuiesc în afara țării?', 'Cu un număr fix românesc 021 sau 031 de la ZdupCall: ea sună la tariful pentru fix din România, iar tu răspunzi în aplicație, oriunde ai internet.'),
+         ('Cum vorbesc mai ieftin cu persoana dragă dacă locuiesc în afara țării?', 'Cu un număr fix românesc 021, 031 sau 0376 de la ZdupCall: ea sună la tariful pentru fix din România, iar tu răspunzi în aplicație, oriunde ai internet.'),
          ('Plătesc roaming dacă răspund din străinătate?', 'Pentru apel, nu: aplicația folosește internetul. Pe date mobile se consumă trafic de internet; pe Wi-Fi nu plătești nimic în plus.')],
         ['numar-fix-pe-mobil', 'cum-vorbesti-la-telefon-cu-un-detinut', 'cat-costa-o-convorbire-din-penitenciar']))
     # 9 ---------------------------------------------------------------
     out.append(guide('numar-fix-pe-mobil',
-        'Număr fix 021 sau 031 pe mobil, în aplicație | ZdupCall',
-        f'Cum funcționează un număr fix 021 sau 031 care sună pe mobil: activare instant, 7 zile de test gratuit, de la {F["pret_an_pe_luna"]} lei/lună. Ideal pentru apelurile din penitenciar.',
-        'Număr fix 021 sau 031 pe mobil',
-        'Un număr fix de București care nu are nevoie de telefon fix: apelurile sună în aplicația de pe mobilul tău, oriunde ai internet.',
+        'Număr fix 021, 031 sau 0376 pe mobil, în aplicație | ZdupCall',
+        f'Cum funcționează un număr fix 021, 031 sau 0376 care sună pe mobil: activare instant, 7 zile de test gratuit, de la {F["pret_an_pe_luna"]} lei/lună. Ideal pentru apelurile din penitenciar.',
+        'Număr fix 021, 031 sau 0376 pe mobil',
+        'Un număr fix (021 sau 031 de București, ori 0376 național) care nu are nevoie de telefon fix: apelurile sună în aplicația de pe mobilul tău, oriunde ai internet.',
         f'''<section class="card"><h2>Cum funcționează</h2><ol>
-<li>Alegi un număr fix de București, cu prefix 021 sau 031.</li>
+<li>Alegi un număr fix, cu prefix 021, 031 sau 0376.</li>
 <li>Instalezi aplicația ZdupCall pe Android și o activezi cu un cod QR (<a href="/ghid-instalare/">ghid de instalare</a>). Activarea este instant.</li>
 <li>Oricine te sună pe acel număr te găsește în aplicație, chiar și cu ecranul blocat.</li></ol></section>
 <section class="card"><h2>De ce contează pentru apelurile din penitenciar</h2>
@@ -258,7 +258,7 @@ def build(G):
 <li>fără contract, prepaid: {F['pret_prepaid']} lei/lună;</li>
 <li>contract 12 luni: {pl} lei/lună sau {F['pret_an']} lei/an ({F['pret_an_pe_luna']} lei/lună).</li></ul>
 <p>Detalii în <a href="/termeni-si-conditii/">termeni și condiții</a>.</p></section>''',
-        [('Ce diferență e între 021 și 031?', 'Amândouă sunt prefixe de telefonie fixă pentru București. Pentru cel care sună din penitenciar se taxează la fel, ca apel către fix.'),
+        [('Ce diferență e între 021, 031 și 0376?', '021 și 031 sunt prefixe de telefonie fixă pentru București, iar 0376 este un număr fix național, care nu ține de un oraș. Toate sunt numere de rețea fixă, deci apelul din penitenciar ar trebui taxat ca apel către fix; dacă vrei siguranță, întreabă la unitate cât costă minutul către numărul tău.'),
          ('Am nevoie de telefon fix acasă?', 'Nu. Numărul este fix, dar apelurile le primești în aplicația ZdupCall de pe mobil.'),
          ('Pot face apeluri de pe acest număr?', 'Nu. ZdupCall este făcut pentru a primi apeluri.'),
          ('Merge pe iPhone?', 'Deocamdată aplicația este pentru Android; versiunea pentru iPhone este în pregătire.')],

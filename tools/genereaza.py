@@ -31,7 +31,7 @@ NUME = {
     'centrul-de-detentie-craiova': 'Centrul de Detenție Craiova',
     'centrul-educativ-buzias': 'Centrul Educativ Buziaș',
     'centrul-educativ-targu-ocna': 'Centrul Educativ Târgu Ocna',
-    'aiud': 'Penitenciarul Aiud', 'bacau': 'Penitenciarul Bacău', 'bistrita': 'Penitenciarul Bistrița',
+    'arad': 'Penitenciarul Arad', 'aiud': 'Penitenciarul Aiud', 'bacau': 'Penitenciarul Bacău', 'bistrita': 'Penitenciarul Bistrița',
     'botosani': 'Penitenciarul Botoșani', 'bucuresti-rahova': 'Penitenciarul București-Rahova',
     'codlea': 'Penitenciarul Codlea', 'craiova': 'Penitenciarul Craiova', 'deva': 'Penitenciarul Deva',
     'drobeta-turnu-severin': 'Penitenciarul Drobeta-Turnu Severin', 'braila': 'Penitenciarul Brăila',
@@ -232,6 +232,10 @@ def unit_pages():
         nume = NUME[uid]
         c = u['calcul']
         fix, mob = c['fix'], c['mobil']
+        src_u = u.get('sursa') or SURSA_TARIFE
+        op_nec = 'nespecificat' in c['operator']
+        prin_op = '' if op_nec else f' prin operatorul {e(c["operator"])}'
+        la_tarif = 'la tariful comunicat' if op_nec else f'la tariful {e(c["operator"])}'
         ops = u['operatori']
         path = f'/{slug(uid)}/'
         anp_home = f'https://anp.gov.ro/{info["anp"]}/'
@@ -274,7 +278,7 @@ def unit_pages():
         desc = f'{nume} ({info["oras"]}, jud. {info["judet"]}): un minut către fix costă {lei(fix)} lei, către mobil {lei(mob)} lei. Telefon, programare vizite și cum primești apelurile pe mobil.'
         crumb_html, crumb_s = crumbs([('/', 'Acasă'), ('/telefonia-in-penitenciare/', 'Tarife pe penitenciare'), (None, nume)])
         faq_html, faq_s = faq_block([
-            (f'Cât costă un minut de la {nume} către un număr fix?', f'{lei(fix)} lei pe minut, cu TVA, prin operatorul {e(c["operator"])}' + (f'. La această unitate lucrează mai mulți operatori: {ops_txt}' if multi else '') + f'. Sursa: {SURSA_TARIFE}.'),
+            (f'Cât costă un minut de la {nume} către un număr fix?', f'{lei(fix)} lei pe minut, cu TVA{prin_op}' + (f'. La această unitate lucrează mai mulți operatori: {ops_txt}' if multi else '') + f'. Sursa: {src_u}.'),
             (f'Cât costă un minut de la {nume} către mobil?', f'{lei(mob)} lei pe minut, adică de {ratio:.1f} ori mai mult decât către fix.'.replace('.', ',', 1) if False else f'{lei(mob)} lei pe minut — de aproximativ {str(round(ratio, 1)).replace(".", ",")} ori mai mult decât către fix.'),
             ('Cât costă pe lună 30 de minute pe zi?', f'Către mobil: {lei(900 * mob)} lei; către fix: {lei(900 * fix)} lei (30 de zile). Diferența rămâne în familie; abonamentul ZdupCall costă de la {F["pret_an_pe_luna"]} lei/lună.'),
             (f'Care este telefonul pentru programarea vizitelor la {nume}?', (f'{e(info["vizite"])}, potrivit paginii oficiale ANP. ' if info.get('vizite') else '') + f'Vizitele și comunicările online se pot programa și pe platforma ANP: programare-vizita.anp.gov.ro. Verifică mereu datele pe <a href="{anp_contact}">pagina oficială a unității</a>.'),
@@ -289,26 +293,26 @@ def unit_pages():
         body = head(title, desc, path, schema, extra_css=('/assets/calculator.css',), extra_js=('/assets/calculator.js',)) + f'''<main>
 {crumb_html}
 <div class="hero"><h1>{e(nume)}: tarife pentru apeluri, contact și număr fix</h1>
-<p>{e(nume)} este {tip_articulat(info['tip'])} din {e(info['oras'])}, județul {e(info['judet'])}. Persoanele private de libertate sună la familie prin {('operatorii ' + ops_txt) if multi else ('operatorul ' + ops_txt)}. Un minut către un număr <strong>fix costă {lei(fix)} lei</strong>, iar către <strong>mobil {lei(mob)} lei</strong> — de aproximativ {str(round(ratio, 1)).replace('.', ',')} ori mai mult.</p>
+<p>{e(nume)} este {tip_articulat(info['tip'])} din {e(info['oras'])}, județul {e(info['judet'])}. {'Operatorul de telefonie al unității nu ne-a fost încă confirmat.' if op_nec else 'Persoanele private de libertate sună la familie prin ' + (('operatorii ' + ops_txt) if multi else ('operatorul ' + ops_txt)) + '.'} Un minut către un număr <strong>fix costă {lei(fix)} lei</strong>, iar către <strong>mobil {lei(mob)} lei</strong> — de aproximativ {str(round(ratio, 1)).replace('.', ',')} ori mai mult.</p>
 <p><a class="button" href="#calculator">Calculează cât economisești</a></p></div>
 
 <section class="card"><h2>Tarife pentru apeluri la {e(nume)}</h2>
-<div class="table-wrap" role="region" tabindex="0" aria-label="Lei/minut cu TVA, apeluri către rețele din România"><table><caption>Lei/minut cu TVA, apeluri către rețele din România. Sursă: {SURSA_TARIFE}.</caption>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Lei/minut cu TVA, apeluri către rețele din România"><table><caption>Lei/minut cu TVA, apeluri către rețele din România. Sursă: {src_u}.</caption>
 <thead><tr><th scope="col">Operator</th><th scope="col">Către fix</th><th scope="col">Către mobil</th><th scope="col">Diferența</th></tr></thead><tbody>{rows}</tbody></table></div>
 {'<p class="note">La unitățile cu mai mulți operatori, calculul folosește varianta cu cea mai mică economie, ca estimarea să nu fie umflată.</p>' if multi else ''}
 </section>
 
 <section class="card"><h2>Cât costă o lună de apeluri</h2>
-<div class="table-wrap" role="region" tabindex="0" aria-label="Estimare pentru 30 de zile la tariful {e(c['operator'])}"><table><caption>Estimare pentru 30 de zile la tariful {e(c['operator'])}. Ultima coloană scade abonamentul ZdupCall de {F['pret_luna']} lei/lună (contract 12 luni).</caption>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Estimare pentru 30 de zile {la_tarif}"><table><caption>Estimare pentru 30 de zile {la_tarif}. Ultima coloană scade abonamentul ZdupCall de {F['pret_luna']} lei/lună (contract 12 luni).</caption>
 <thead><tr><th scope="col">Cât vorbiți</th><th scope="col">Către mobil</th><th scope="col">Către fix</th><th scope="col">Diferența</th><th scope="col">Rămâne după abonament</th></tr></thead><tbody>{lunar}</tbody></table></div>
 </section>
 
 <section class="card"><h2>Date de contact {e(nume)}</h2>
 <dl class="contact">{''.join(contact)}</dl>
-{lipsa}<p class="note">Date preluate de pe pagina oficială ANP a unității, verificate la {e(I['verificat'])}. Programul și numerele se pot schimba; verifică pe anp.gov.ro înainte de vizită.</p>
+{lipsa}<p class="note">{e(info['nota']) if info.get('nota') else 'Date preluate de pe pagina oficială ANP a unității, verificate la ' + e(I['verificat']) + '.'} Programul și numerele se pot schimba; verifică pe anp.gov.ro înainte de vizită.</p>
 </section>
 
-{CALC.format(uid=uid, pl=F['pret_luna'], pa=F['pret_an'], pp=F['pret_prepaid'], src=SURSA_TARIFE)}
+{CALC.format(uid=uid, pl=F['pret_luna'], pa=F['pret_an'], pp=F['pret_prepaid'], src=src_u)}
 
 <section class="card"><h2>Cum primești apelurile pe mobil</h2>
 <ol><li><strong>Primești un număr fix 021, 031 sau 0376</strong> de la ZdupCall și instalezi aplicația pe Android (<a href="/ghid-instalare/">ghid pas cu pas</a>).</li>
@@ -340,24 +344,24 @@ def unit_pages():
 def index_page():
     units = sorted(T['penitenciare'], key=lambda u: (I['unitati'][u['id']]['judet'], NUME[u['id']]))
     rows = ''.join(
-        f'<tr><th scope="row"><a href="/{slug(u["id"])}/">{e(NUME[u["id"]])}</a></th><td>{e(I["unitati"][u["id"]]["judet"])}</td>'
+        f'<tr><th scope="row"><a href="/{slug(u["id"])}/">{e(NUME[u["id"]])}</a>{"*" if u.get("sursa") else ""}</th><td>{e(I["unitati"][u["id"]]["judet"])}</td>'
         f'<td>{lei(u["calcul"]["fix"])}</td><td>{lei(u["calcul"]["mobil"])}</td></tr>' for u in units)
     path = '/telefonia-in-penitenciare/'
     crumb_html, crumb_s = crumbs([('/', 'Acasă'), (None, 'Tarife pe penitenciare')])
     item_list = {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': f'{SITE}/{slug(u["id"])}/', 'name': NUME[u['id']]} for i, u in enumerate(units)]}
     faq_html, faq_s = faq_block([
         ('De ce costă mai puțin apelul către un număr fix?', 'Operatorii din penitenciare au tarife diferite pentru fix și pentru mobil. Către mobil, minutul costă de obicei de 2–5 ori mai mult. Tarifele exacte pe fiecare unitate sunt în tabelul de mai sus.'),
-        ('De unde sunt tarifele?', f'Din {SURSA_TARIFE} (tarife cu TVA, către rețele din România). Le actualizăm când ANP comunică modificări.'),
+        ('De unde sunt tarifele?', f'Din {SURSA_TARIFE} (tarife cu TVA, către rețele din România). Le actualizăm când ANP comunică modificări. Excepție: Penitenciarul Arad, care lipsește din anexa ANP; tariful lui ne-a fost comunicat de o familie.'),
         ('Pot primi apelurile pe mobil dacă am număr fix?', 'Da. Cu ZdupCall numărul este fix, dar apelurile sună în aplicația de pe telefonul tău, oriunde ai fi.'),
     ])
     body = head('Tarife apeluri din penitenciare 2026: fix vs mobil, toate unitățile | ZdupCall',
-                'Tarifele ANP pentru apeluri din 42 de penitenciare și centre din România cu tarife verificate: cât costă minutul către fix și către mobil, cu date de contact pentru fiecare unitate.',
+                f'Tarifele pentru apeluri din {len(units)} de penitenciare și centre din România: cât costă minutul către fix și către mobil, cu date de contact pentru fiecare unitate.',
                 path, [ORG, crumb_s, item_list, faq_s]) + f'''<main>
 {crumb_html}
 <div class="hero"><h1>Tarife pentru apeluri din penitenciare</h1><p>Cât costă un minut de la fiecare penitenciar, centru de detenție și centru educativ din România, către fix și către mobil. Alege unitatea ca să vezi și datele de contact, programarea vizitelor și cât poți economisi.</p><a class="button" href="/#calculator">Deschide calculatorul</a></div>
 <section class="card"><h2>{len(units)} unități cu tarife verificate</h2>
-<p class="note">Lista cuprinde unitățile din Anexa 1 a răspunsului ANP pentru care tarifele sunt confirmate. Nu sunt incluse deocamdată Centrul de Detenție Craiova-Pelendava (tarif neconfirmat) și Școala din Târgu Ocna. Le adăugăm când avem tarifele oficiale.</p>
-<div class="table-wrap" role="region" tabindex="0" aria-label="Lei/minut cu TVA"><table><caption>Lei/minut cu TVA. Sursă: {SURSA_TARIFE}. La unitățile cu mai mulți operatori este afișat operatorul folosit în calcul.</caption>
+<p class="note">Lista cuprinde unitățile din Anexa 1 a răspunsului ANP pentru care tarifele sunt confirmate. Nu sunt incluse deocamdată Centrul de Detenție Craiova-Pelendava (tarif neconfirmat) și Școala din Târgu Ocna. Le adăugăm când avem tarifele oficiale. Penitenciarul Arad lipsește din anexa ANP; tariful lui (marcat *) ne-a fost comunicat de o familie și îl confirmăm cu ANP.</p>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Lei/minut cu TVA"><table><caption>Lei/minut cu TVA. Sursă: {SURSA_TARIFE} (* Arad: tarif comunicat de o familie). La unitățile cu mai mulți operatori este afișat operatorul folosit în calcul.</caption>
 <thead><tr><th scope="col">Unitate</th><th scope="col">Județ</th><th scope="col">Fix</th><th scope="col">Mobil</th></tr></thead><tbody>{rows}</tbody></table></div></section>
 {faq_html}
 {CTA}
@@ -612,7 +616,7 @@ def write_static(paths):
 
 ## Pagini principale
 - [Acasă]({SITE}/): ce este ZdupCall, prețuri, calculator de economii, întrebări frecvente
-- [Tarife pe penitenciare]({SITE}/telefonia-in-penitenciare/): tariful pe minut către fix și mobil pentru {len(units)} unități ANP cu tarife verificate
+- [Tarife pe penitenciare]({SITE}/telefonia-in-penitenciare/): tariful pe minut către fix și mobil pentru {len(units)} unități (tarife ANP; Arad comunicat de o familie)
 - [Ghid de instalare]({SITE}/ghid-instalare/): instalarea aplicației Android, activarea cu cod QR, setări
 - [Descarcă aplicația]({SITE}/descarca/)
 - [ZdupCall vs Zadarma]({SITE}/zdupcall-vs-zadarma/): comparație cu un serviciu general de numere virtuale

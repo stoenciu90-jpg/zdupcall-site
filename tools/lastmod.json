@@ -5,19 +5,19 @@
  },
  "/centrul-de-detentie-braila-tichilesti/": {
   "data": "2026-12-29",
-  "hash": "3ae4ddf140b3778a"
+  "hash": "b7e0688986b407f4"
  },
  "/centrul-de-detentie-craiova/": {
   "data": "2026-12-29",
-  "hash": "ceddca0b5a201c2b"
+  "hash": "8f89d1e274aad5a9"
  },
  "/centrul-educativ-buzias/": {
   "data": "2026-12-29",
-  "hash": "feacbf23e2efb0a9"
+  "hash": "cd77f8961e93afb4"
  },
  "/centrul-educativ-targu-ocna/": {
   "data": "2026-12-29",
-  "hash": "03c5ee9863528773"
+  "hash": "0c1b563a7371f3a3"
  },
  "/confidentialitate/": {
   "data": "2026-12-29",
@@ -41,191 +41,195 @@
  },
  "/ghiduri/apeluri-penitenciar-din-strainatate/": {
   "data": "2026-12-29",
-  "hash": "9a533747d5c2373a"
+  "hash": "f45a2cf3ac17a3d2"
  },
  "/ghiduri/cat-costa-o-convorbire-din-penitenciar/": {
   "data": "2026-12-29",
-  "hash": "9164873d8e5258e7"
+  "hash": "70346735899cb1c2"
  },
  "/ghiduri/cum-vorbesti-la-telefon-cu-un-detinut/": {
   "data": "2026-12-29",
-  "hash": "b6a44a49bcfbb87e"
+  "hash": "508baf28ad40422c"
  },
  "/ghiduri/in-ce-penitenciar-este-o-persoana/": {
   "data": "2026-12-29",
-  "hash": "0f1c976c3ed6f5c5"
+  "hash": "7ac196556e4c1ba3"
  },
  "/ghiduri/lista-numerelor-de-telefon-penitenciar/": {
   "data": "2026-12-29",
-  "hash": "247680bcb7438df3"
+  "hash": "4f52b980611f059e"
  },
  "/ghiduri/numar-fix-pe-mobil/": {
   "data": "2026-12-29",
-  "hash": "677a29ec439ac46c"
+  "hash": "c869d381b192f200"
  },
  "/ghiduri/pachet-penitenciar-ce-ai-voie/": {
   "data": "2026-12-29",
-  "hash": "278e8ef5dac4048b"
+  "hash": "044a660b1b8cd4cc"
  },
  "/ghiduri/paytel-bvfon-telefonie-penitenciare/": {
   "data": "2026-12-29",
-  "hash": "117add7e7e9b3dfd"
+  "hash": "92ab1420c6c60c59"
  },
  "/ghiduri/vizita-si-comunicare-online-penitenciar/": {
   "data": "2026-12-29",
-  "hash": "ce45654ced64547a"
+  "hash": "28bc1f18eb3a9a8e"
  },
  "/penitenciar-aiud/": {
   "data": "2026-12-29",
-  "hash": "d715c8fdcc535531"
+  "hash": "4b627dcf90513909"
+ },
+ "/penitenciar-arad/": {
+  "data": "2026-12-29",
+  "hash": "c5a4463fbaf85dd6"
  },
  "/penitenciar-bacau/": {
   "data": "2026-12-29",
-  "hash": "d5eafffcd339374f"
+  "hash": "140f7587c690fb02"
  },
  "/penitenciar-baia-mare/": {
   "data": "2026-12-29",
-  "hash": "c5b825f110c66d0f"
+  "hash": "f81a117464458cc9"
  },
  "/penitenciar-bistrita/": {
   "data": "2026-12-29",
-  "hash": "b228bacf96c5fd9b"
+  "hash": "898f5808684a3ace"
  },
  "/penitenciar-botosani/": {
   "data": "2026-12-29",
-  "hash": "f164b56874b994a0"
+  "hash": "df2fc4710bdbe9ae"
  },
  "/penitenciar-braila/": {
   "data": "2026-12-29",
-  "hash": "72e4d07be86dc388"
+  "hash": "f472a8e3ecb768ba"
  },
  "/penitenciar-codlea/": {
   "data": "2026-12-29",
-  "hash": "f6b54dc876f8cbb1"
+  "hash": "cf6a64b1eb7da446"
  },
  "/penitenciar-craiova/": {
   "data": "2026-12-29",
-  "hash": "adbd04a5e0d133a7"
+  "hash": "7d775ffeb62f5db7"
  },
  "/penitenciar-de-femei-ploiesti-targsorul-nou/": {
   "data": "2026-12-29",
-  "hash": "de9ca842051bb96d"
+  "hash": "5a256955181b1556"
  },
  "/penitenciar-deva/": {
   "data": "2026-12-29",
-  "hash": "fe711f88cb635470"
+  "hash": "e362c504da47f9eb"
  },
  "/penitenciar-drobeta-turnu-severin/": {
   "data": "2026-12-29",
-  "hash": "917e22b80739b095"
+  "hash": "f83c648fffd79319"
  },
  "/penitenciar-focsani/": {
   "data": "2026-12-29",
-  "hash": "71c876dd93aea316"
+  "hash": "2ac617b74f83dc9f"
  },
  "/penitenciar-gaesti/": {
   "data": "2026-12-29",
-  "hash": "db5f65305aac61df"
+  "hash": "bd4113c6bbc054d9"
  },
  "/penitenciar-galati/": {
   "data": "2026-12-29",
-  "hash": "c773d720fc235a0f"
+  "hash": "88b077d0fbafb2b6"
  },
  "/penitenciar-gherla/": {
   "data": "2026-12-29",
-  "hash": "acb805d98ba53bf3"
+  "hash": "31b38abe43642b7b"
  },
  "/penitenciar-giurgiu/": {
   "data": "2026-12-29",
-  "hash": "185bb6c5eb8dae9f"
+  "hash": "7fcd4669a481ef1b"
  },
  "/penitenciar-iasi/": {
   "data": "2026-12-29",
-  "hash": "c5d481ab3541458b"
+  "hash": "7f07a010159a335e"
  },
  "/penitenciar-jilava/": {
   "data": "2026-12-29",
-  "hash": "93826570a03ce4e9"
+  "hash": "290d09b4dbc9afb0"
  },
  "/penitenciar-margineni/": {
   "data": "2026-12-29",
-  "hash": "e6b1429ce78d488b"
+  "hash": "54af15d4e8a0e668"
  },
  "/penitenciar-miercurea-ciuc/": {
   "data": "2026-12-29",
-  "hash": "c628affda0174b58"
+  "hash": "512506ccd5d9e651"
  },
  "/penitenciar-mioveni/": {
   "data": "2026-12-29",
-  "hash": "745b107f2ffa1c4b"
+  "hash": "19c9cdb8b525a8e2"
  },
  "/penitenciar-oradea/": {
   "data": "2026-12-29",
-  "hash": "fc9b1e66001f364b"
+  "hash": "064b58b0f59018de"
  },
  "/penitenciar-ploiesti/": {
   "data": "2026-12-29",
-  "hash": "cca23257f7a4e0d4"
+  "hash": "2e9c07c1c6dc1b55"
  },
  "/penitenciar-poarta-alba/": {
   "data": "2026-12-29",
-  "hash": "bca0b213afc6de05"
+  "hash": "59cf8ad6867247b8"
  },
  "/penitenciar-rahova/": {
   "data": "2026-12-29",
-  "hash": "b8f00e38e3c95efc"
+  "hash": "b1f255cb1aabb6e7"
  },
  "/penitenciar-satu-mare/": {
   "data": "2026-12-29",
-  "hash": "ecc8f9dc47cfc6ed"
+  "hash": "e3f850e2b0b7d47f"
  },
  "/penitenciar-slobozia/": {
   "data": "2026-12-29",
-  "hash": "a52794b5cd4876a5"
+  "hash": "10f4c05b68f0c6ce"
  },
  "/penitenciar-spital-bucuresti-jilava/": {
   "data": "2026-12-29",
-  "hash": "bb65c7fb6f9eefe7"
+  "hash": "c01f702b11cd9a21"
  },
  "/penitenciar-spital-bucuresti-rahova/": {
   "data": "2026-12-29",
-  "hash": "a498cb7fc3db59f8"
+  "hash": "c3e6d77f4df31a71"
  },
  "/penitenciar-spital-constanta-poarta-alba/": {
   "data": "2026-12-29",
-  "hash": "9463dce263728c8d"
+  "hash": "37551251630ae6be"
  },
  "/penitenciar-spital-dej/": {
   "data": "2026-12-29",
-  "hash": "f810908288c90b26"
+  "hash": "00c10c8dbf35b544"
  },
  "/penitenciar-spital-mioveni/": {
   "data": "2026-12-29",
-  "hash": "8086a42890bad889"
+  "hash": "6eee6d150cca597e"
  },
  "/penitenciar-spital-targu-ocna/": {
   "data": "2026-12-29",
-  "hash": "3039e95507024c75"
+  "hash": "f77742e96dac66fc"
  },
  "/penitenciar-targu-jiu/": {
   "data": "2026-12-29",
-  "hash": "a14f6139edf31367"
+  "hash": "5ad3193c879d0d07"
  },
  "/penitenciar-targu-mures/": {
   "data": "2026-12-29",
-  "hash": "c15565e911f21412"
+  "hash": "63094971f28f4486"
  },
  "/penitenciar-timisoara/": {
   "data": "2026-12-29",
-  "hash": "6936f494bee4c3a1"
+  "hash": "fe904a734b10d9fc"
  },
  "/penitenciar-tulcea/": {
   "data": "2026-12-29",
-  "hash": "e7514236b66738eb"
+  "hash": "a828bb482c635ab8"
  },
  "/penitenciar-vaslui/": {
   "data": "2026-12-29",
-  "hash": "0588f0c70aac83e9"
+  "hash": "c3c908d6f28bc473"
  },
  "/recenzii/": {
   "data": "2026-12-29",
@@ -237,7 +241,7 @@
  },
  "/telefonia-in-penitenciare/": {
   "data": "2026-12-29",
-  "hash": "d0363c348f9b155a"
+  "hash": "af0eccfbe1ce5390"
  },
  "/termeni-si-conditii/": {
   "data": "2026-12-29",
